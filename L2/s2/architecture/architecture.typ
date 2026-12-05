@@ -521,7 +521,7 @@ On peut désormais construire le circuit final :
 
 La partie fonction de transition $f_t$ correspond à la traduction de l'équation obtenue dans l'étape 4.
 
-#rk si on change le codage des états, alors cela change tous les calculs
+#rk[si on change le codage des états, alors cela change tous les calculs]
 
 #rk[
   Il existe aussi un autre type de codage des états : one hot, ou à chaque fois un seul bit est à 1, les autres sont à 0. Cet encodage prend plus de flip flops, mais en contrepartie il simplifie la partie fonction de transition.
@@ -603,55 +603,55 @@ La structure générale compte:
 #rk[Il est possible d'ajouter le paramètre `-S` à `gcc` pour obtenir le code d'assemblage du programme.]
 
 Exemple pour `main.c` :
-#codly-init[
-  ```c
-  #include "stdio.h"
 
-  int main() {
-    printf("Hello world\n");
-    return 0;
-  }
-  ```
-]
+```c
+#include "stdio.h"
+
+int main() {
+  printf("Hello world\n");
+  return 0;
+}
+```
+
 
 On exécute la commande :
-#codly-init[
-  ```bash
-  gcc main.c -S
-  ```
-]
+
+```bash
+gcc main.c -S
+```
+
 Et on a enfin dans le fichier `main.s` :
-#codly-init[
-  ```asm
-    .file	"main.c"
-    .text
-    .section	.rodata
-  .LC0:
-    .string	"Hello world"
-    .text
-    .globl	main
-    .type	main, @function
-  main:
-  .LFB0:
-    .cfi_startproc
-    pushq	%rbp
-    .cfi_def_cfa_offset 16
-    .cfi_offset 6, -16
-    movq	%rsp, %rbp
-    .cfi_def_cfa_register 6
-    movl	$.LC0, %edi
-    call	puts
-    movl	$0, %eax
-    popq	%rbp
-    .cfi_def_cfa 7, 8
-    ret
-    .cfi_endproc
-  .LFE0:
-    .size	main, .-main
-    .ident	"GCC: (GNU) 15.2.1 20260123 (Red Hat 15.2.1-7)"
-    .section	.note.GNU-stack,"",@progbits
-  ```
-]
+
+```asm
+  .file	"main.c"
+  .text
+  .section	.rodata
+.LC0:
+  .string	"Hello world"
+  .text
+  .globl	main
+  .type	main, @function
+main:
+.LFB0:
+  .cfi_startproc
+  pushq	%rbp
+  .cfi_def_cfa_offset 16
+  .cfi_offset 6, -16
+  movq	%rsp, %rbp
+  .cfi_def_cfa_register 6
+  movl	$.LC0, %edi
+  call	puts
+  movl	$0, %eax
+  popq	%rbp
+  .cfi_def_cfa 7, 8
+  ret
+  .cfi_endproc
+.LFE0:
+  .size	main, .-main
+  .ident	"GCC: (GNU) 15.2.1 20260123 (Red Hat 15.2.1-7)"
+  .section	.note.GNU-stack,"",@progbits
+```
+
 
 _Dans le reste de ce cours, nous allons utiliser l'exemple support du langage 68000 (ou 68k)._
 
