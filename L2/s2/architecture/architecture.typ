@@ -170,9 +170,10 @@ En ce qui concerne les tailles / l'agencement, on a dans l'ordre :
 - $e$ : 8 bits d'exposant (double précision : 11 bits).
 - $m$ : 23 bits pour la mantisse (double précision : 52 bits).
 
-*Remarques* :
-- Dans cette représentation, on peut avoir de l'overflow, comme pour les entiers, mais aussi de l'underflow, quand le nombre est trop petit pour être représenté et arrive donc à 0.
-- Les nombres ne sont pas régulièrement espacés. Plus ils sont grands, plus ils sont espacés.
+#rk[
+  - Dans cette représentation, on peut avoir de l'overflow, comme pour les entiers, mais aussi de l'underflow, quand le nombre est trop petit pour être représenté et arrive donc à 0.
+  - Les nombres ne sont pas régulièrement espacés. Plus ils sont grands, plus ils sont espacés.
+]
 
 *Codages spéciaux* :
 - le zéro peut être codé comme +0 ou -0.
@@ -203,67 +204,73 @@ Ils sont constitués généralement de *bascules D* (flip flop) ou des *verrous 
 
 $->$ _La bascule D est synchronisée sur *front d'horloge* alors que le verrou D est synchronisé sur *niveau d'horloge* (donc circuit asynchrone)._
 
-#exemple verrou RS (Reset-Set)
-#figure(caption: [verrou RS])[
-  #grid(
-    columns: (auto, auto),
-    align: horizon,
-    image("/assets/verrou_RS.drawio.svg", height: 100pt),
-    table(
-      columns: 4,
-      stroke: 0.4pt,
-      align: center + horizon,
-      $S$, $R$, $Q_(t+1)$, "Action",
-      "0", "0", $Q$, "mémorisation",
-      "1", "0", $1$, "mise à 1 (set)",
-      "0", "1", $0$, "mise à 0 (reset)",
-      "1", "1", $X$, "interdit",
-    ),
-  )
+#exemple[
+  verrou RS (Reset-Set)
+  #figure(caption: [verrou RS])[
+    #grid(
+      columns: (auto, auto),
+      align: horizon,
+      image("/assets/verrou_RS.drawio.svg", height: 100pt),
+      table(
+        columns: 4,
+        stroke: 0.4pt,
+        align: center + horizon,
+        $S$, $R$, $Q_(t+1)$, "Action",
+        "0", "0", $Q$, "mémorisation",
+        "1", "0", $1$, "mise à 1 (set)",
+        "0", "1", $0$, "mise à 0 (reset)",
+        "1", "1", $X$, "interdit",
+      ),
+    )
+  ]
 ]
 
 
 
-#exemple verrou D (pour Data). Ce circuit possède une entrée `data (D)` et une entrée `enable (E)`. Comme sur le jeu Turing Complete.
+#exemple[
+  verrou D (pour Data). Ce circuit possède une entrée `data (D)` et une entrée `enable (E)`. Comme sur le jeu Turing Complete.
 
-#figure(caption: [Verrou D])[
-  #grid(
-    columns: (auto, auto),
-    align: horizon,
-    image("/assets/verrou_D.svg", height: 100pt),
-    table(
-      columns: 4,
-      stroke: 0.4pt,
-      align: center + horizon,
-      $D$, $E$, $Q_(t+1)$, "Action",
-      "0", "0", $Q$, "mémorisation",
-      "1", "0", $Q$, "mémorisation",
-      "0", "1", $0$, "mise à 0 (reset)",
-      "1", "1", $1$, "mise à 1 (set)",
-    ),
-  )
+  #figure(caption: [Verrou D])[
+    #grid(
+      columns: (auto, auto),
+      align: horizon,
+      image("/assets/verrou_D.svg", height: 100pt),
+      table(
+        columns: 4,
+        stroke: 0.4pt,
+        align: center + horizon,
+        $D$, $E$, $Q_(t+1)$, "Action",
+        "0", "0", $Q$, "mémorisation",
+        "1", "0", $Q$, "mémorisation",
+        "0", "1", $0$, "mise à 0 (reset)",
+        "1", "1", $1$, "mise à 1 (set)",
+      ),
+    )
+  ]
+  _On remarque qu'il s'agit du verrou RS sur lequel on a rajouté quelques portes pour pouvoir faire DATA / ENABLE_
 ]
-_On remarque qu'il s'agit du verrou RS sur lequel on a rajouté quelques portes pour pouvoir faire DATA / ENABLE_
 
-#exemple bascule synchrone D
+#exemple[
+  bascule synchrone D
 
-On a réutilisé les verrous D afin de les synchroniser sur front montant d'une horloge.
+  On a réutilisé les verrous D afin de les synchroniser sur front montant d'une horloge.
 
-#figure(caption: [Bascule D])[
-  #grid(
-    columns: (auto, auto),
-    align: horizon,
-    image("/assets/archi_image-6.png", height: 100pt),
-    table(
-      columns: 3,
-      align: center + horizon,
-      stroke: 0.4pt,
-      $D$, "Clock", $Q_(t+1)$,
-      "0", $arrow.t$, "0",
-      "1", $arrow.t$, "1",
-      $*$, $not arrow.t$, $Q$,
-    ),
-  )
+  #figure(caption: [Bascule D])[
+    #grid(
+      columns: (auto, auto),
+      align: horizon,
+      image("/assets/archi_image-6.png", height: 100pt),
+      table(
+        columns: 3,
+        align: center + horizon,
+        stroke: 0.4pt,
+        $D$, "Clock", $Q_(t+1)$,
+        "0", $arrow.t$, "0",
+        "1", $arrow.t$, "1",
+        $*$, $not arrow.t$, $Q$,
+      ),
+    )
+  ]
 ]
 
 Les fronts montant sont indiqués en rouge sur le graphe ci-dessous représentant l'horloge.
@@ -400,10 +407,11 @@ On peut établir le graphe d'une machine de Moore de la même manière qu'un aut
     edge(label("C"), label("D"), "-|>", label: "Cond4", label-angle: 25deg)
   })
 ]
-Remarques :
-- Les états sont les *états internes*.
-- Les arcs sont les conditions de transition en fonction des entrées.
-- La sortie est donnée en dessous de chaque état.
+#rk[
+  - Les états sont les *états internes*.
+  - Les arcs sont les conditions de transition en fonction des entrées.
+  - La sortie est donnée en dessous de chaque état.
+]
 
 
 === Contrôle câblé
@@ -508,7 +516,7 @@ $
 $
 
 #underline[*Étape 5*] : Fonctions de sorties \
-Ici $S = 1$ uniquement pour l'état $D$. On peut alors noter :
+Ici $S = 1$ uniquement pour l'état $D$ et $B$. On peut alors noter :
 $
   S = overline(e_1) . e_0 + overline(e_1) . e_0
 $
@@ -529,7 +537,7 @@ La partie fonction de transition $f_t$ correspond à la traduction de l'équatio
 === Contrôle microprogramme
 Idée de M.V Wilkes (1951)
 
-_Dans cette implémentation, on va plutôt chercher à stocker toutes les transition dans la mémoire de manière séquentielle et de basculer entre les états avec des sauts dans la mémoire. _
+_Dans cette implémentation, on va plutôt chercher à stocker toutes les transition dans la mémoire de manière séquentielle et de basculer entre les états avec des sauts dans la mémoire._
 
 *Intérêt* : plus simple et plus souple que la conception câblée (on peut changer les instructions après coup).
 
@@ -560,7 +568,7 @@ Les mémoires ont quatre caractéristiques :
 Voici les différents types de mémoires :
 
 #figure(caption: [Les différents types de mémoires])[
-  #rect_tree[
+  #rect_tree(text-size: 12pt)[
     - Mémoires
       - Mémoire morte (ROM)
         - ROM
@@ -737,9 +745,9 @@ Il existe plusieurs modes pour la directive DC :
 === La directive DS (Define Storage)
 
 On a comme pour la directive DC trois modes :
-- DC.B
-- DC.W
-- DC.L
+- DS.B
+- DS.W
+- DS.L
 $arrow.hook$ _Cette directive n'initialise pas la mémoire, elle ne fait que réserver l'espace._
 
 === Accès aux données
@@ -752,7 +760,7 @@ Pour accéder à une donnée stockée en mémoire, il faut son *adresse*. On peu
 - Copie de données : `MOVE`
 - Opérations arithmétiques : `ADD`, `SUB`, `MULS` (pour les entiers signés), `MULU` (pour les entiers non signés)
 - Branchements *inconditionnels* : `BRA`
-- Branchements *conditionnels* : `BEQ` (Branch EQual), `BNF` (Branch Not Equal)
+- Branchements *conditionnels* : `BEQ` (Branch EQual), `BNE` (Branch Not Equal)
 
 #attention[
   par défaut un nombre entré comme est considéré comme une adresse. Il faut mettre un `#` devant le nombre pour préciser que c'est une valeur *immédiate* ($->$ On désigne bien une valeur et non une adresse).
@@ -776,7 +784,7 @@ Pour accéder à une donnée stockée en mémoire, il faut son *adresse*. On peu
 
 ==== ADD
 
-`ADD.L      src, dest` va être équivalent à un `dest += add`.
+`ADD.L      src, dest` va être équivalent à un `dest += src`.
 
 ==== BRA
 
@@ -802,7 +810,7 @@ En fonction de *l'ordre* dans lequel on stocke les octets (octet de poids faible
 - Big Endian $->$ l'octet de poids faible est à la *fin*.
 
 #attention[
-  l'ordre concerne uniquement les octets, pas les bits !! Par exemple le nombre `$00ABCDEF` sera stocké de la manière suivante en Little Endian : `$EF|CF|AB|00`.
+  l'ordre concerne uniquement les octets, pas les bits !! Par exemple le nombre `$00ABCDEF` sera stocké de la manière suivante en Little Endian : `$EF|CD|AB|00`.
 ]
 
 #rk[
@@ -862,7 +870,7 @@ En général ces branchements peuvent être utilisées après une instruction de
 On peut alors retrouver les conditions de branchement à partir des flags de CCR :
 - `BEQ` : $Z$
 - `BNE` : $overline(Z)$
-- `BGE` : $N dot V + overline(N) dot overline(v)$
+- `BGE` : $N dot V + overline(N) dot overline(V)$
 - `BGT` : $N dot V dot overline(Z) + overline(N) dot overline(V) dot overline(Z)$
 - `BLE` : $N dot overline(V) + overline(N) dot V + Z$
 - `BLT` : $N dot overline(V) + overline(N) dot V$
@@ -871,7 +879,9 @@ On peut alors retrouver les conditions de branchement à partir des flags de CCR
 
 Jusqu'à là, on s'en est beaucoup servi sans jamais se pencher dessus rigoureusement. On s'en sert à chaque fois qu'on utilise une instruction avec des opérandes.
 
-#exemple \ `INSTRUCTION`   $underbrace("addrA", "utilise un mode d'adressage"), underbrace("addrB", "utilise un mode d'adressage")$
+#exemple[
+  `INSTRUCTION`   $underbrace("addrA", "utilise un mode d'adressage"), underbrace("addrB", "utilise un mode d'adressage")$
+]
 
 #def("Mode d'adressage")[Un *mode d'adressage* spécifie *où* sont les opérandes d'une instruction.]
 
@@ -885,9 +895,10 @@ Jusqu'à là, on s'en est beaucoup servi sans jamais se pencher dessus rigoureus
 
 Adressage *direct* par *registre de données* ou *registre d'adresse* : on désigne les registres sous la forme `An` ou `Dn`.
 
-#exemple \
-`MOVE.L     D2, D3` \
-`MOVE.L     D2, A1` $->$ normalement interdit (voir remarque)
+#exemple[
+  `MOVE.L     D2, D3` \
+  `MOVE.L     D2, A1` $->$ normalement interdit (voir remarque)
+]
 
 #rk[
   En théorie, il est interdit d'avoir un registre d'adresse en destination, il faut utiliser `MOVEA`. Cependant la plupart des assembleurs, comme celui du 68k remplacent automatiquement `MOVE` par `MOVEA`.
@@ -901,15 +912,17 @@ Un adressage immédiat spécifie directement la valeur qu'on souhaite passer en 
   une valeur immédiate ne peut pas être une opérande de destination.
 ]
 
-#exemple \
-`MOVE.L    #5, D4` copie la valeur 5 dans D4.
+#exemple[
+  `MOVE.L    #5, D4` copie la valeur 5 dans D4.
+]
 
 === Adressage absolu (long)
 
 Un *adressage absolu* donne directement sa *position* dans la mémoire.
 
-#exemple \
-`MOVE.L    4, D2` va chercher la valeur à l'adresse 4 et la recopier dans D2.
+#exemple[
+  `MOVE.L    4, D2` va chercher la valeur à l'adresse 4 et la recopier dans D2.
+]
 
 === Mode d'adressage indirect par registre d'adresse
 _Ce mode concerne uniquement la lecture._
@@ -918,9 +931,10 @@ On va lire une valeur dans la mémoire, mais l'adresse n'est *pas donnée direct
 
 On accède à la *valeur de la mémoire* à l'adresse $A_n$ en faisant ($A_n$) (qui est en quelque sorte équivalent à un `*An` en C).
 
-#exemple \
-`MOVE.L    (A1), D3` \
-serait équivalent à `D3 = Mem[A1]` en pseudo code.
+#exemple[
+  `MOVE.L    (A1), D3` \
+  serait équivalent à `D3 = Mem[A1]` en pseudo code.
+]
 
 #rk[
   pour récupérer l'adresse d'une variable, on pourra utiliser `LEA   VAR,An` qui serait équivalent à un `An = &VAR` en C.
@@ -954,15 +968,17 @@ On note $d(A_n)$ avec $d$ une valeur signée sur 16 bits pour accéder à la val
   Ici, le calcul d'adresse ne change pas suivant la taille des opérandes (on se déplace octet par octet).
 ]
 
-#exemple \
-`MOVE.L    8(A1), D3  ` permet d'accéder au mot long d'adresse $A_1+8$
+#exemple[
+  `MOVE.L    8(A1), D3  ` permet d'accéder au mot long d'adresse $A_1+8$
+]
 
 === Adressage indirect avec déplacement relatif au registre PC
 
 On note $d("PC")$ de la même manière que le précédent mode, à la différence qu'on a ici PC au lieu de $A_n$. On est donc ici dans la partie *donnée*.
 
-#exemple \
-`BRA    2(PC)`
+#exemple[
+  `BRA    2(PC)`
+]
 
 #rk[
   *ON N'UTILISERA PAS CE MODE* ! À la place, on utilisera des étiquettes pour faire les branchements.
