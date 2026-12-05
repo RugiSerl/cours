@@ -1,0 +1,1199 @@
+%YAML 1.2
+---
+# http://www.sublimetext.com/docs/syntax.html
+version: 2
+name: prolog
+file_extensions:
+  - pl
+  - pro
+first_line_match: '^#!.*\bswipl\b'
+scope: source.prolog
+contexts:
+  # Meta scope context for atom-entity
+  atom-entity|meta:
+    - meta_content_scope: entity.name.predicate.prolog
+    - match: ''
+      pop: true
+  # Meta scope context for atom-functor
+  atom-functor|meta:
+    - meta_content_scope: meta.path.prolog variable.function.functor.prolog
+    - match: ''
+      pop: true
+  # Rule: atom-string
+  atom-string|0:
+    - meta_include_prototype: false
+    - match: '\\([abcefnrstv''\"`\n\\]|x\h\h+\\?|u\h{4}|U\h{8})'
+      scope: constant.character.escape.prolog
+    - match: ''''
+      pop: true
+  # Rule: compound-term
+  compound-term|0:
+    - match: '\('
+      scope: punctuation.section.parens.begin.prolog
+      push: compound-term|1
+      pop: true
+    - match: '(?=\S)'
+      pop: true
+  # Rule: compound-term
+  compound-term|1:
+    - match: '\b[a-z][[:alpha:]0-9_]*\b'
+      scope: meta.path.prolog variable.function.functor.prolog
+      push: [compound-term|2, value-without-comma|0, compound-term|0]
+      pop: true
+    - match: ''''
+      scope: meta.path.prolog variable.function.functor.prolog
+      push: [compound-term|2, value-without-comma|0, compound-term|0, atom-functor|meta, atom-string|0]
+      pop: true
+    - match: '([~^&*\-+=|\\/<>][~^&*\-+=|\\/<>.,]*)(\()'
+      captures:
+        1: constant.character.prolog.prolog
+        2: punctuation.section.parens.begin.prolog
+      push: [compound-term|2, value-without-comma|0, operator-compound-term|0]
+      pop: true
+    - match: '!'
+      scope: keyword.control.cut.prolog
+      push: [compound-term|2, value-without-comma|0]
+      pop: true
+    - match: '(0b)[01_]+'
+      scope: constant.numeric.integer.binary.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+      push: [compound-term|2, value-without-comma|0]
+      pop: true
+    - match: '(0x)[\h_]+'
+      scope: constant.numeric.integer.hexadecimal.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+      push: [compound-term|2, value-without-comma|0]
+      pop: true
+    - match: '(0o)[0-7_]+'
+      scope: constant.numeric.integer.octal.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+      push: [compound-term|2, value-without-comma|0]
+      pop: true
+    - match: '([0-9]{1,2})('')[0-9a-z]+'
+      scope: constant.numeric.integer.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+        2: punctuation.separator.base.prolog
+      push: [compound-term|2, value-without-comma|0]
+      pop: true
+    - match: '[0-9]+\.[0-9]+'
+      scope: constant.numeric.float.prolog
+      push: [compound-term|2, value-without-comma|0]
+      pop: true
+    - match: '[+-]?[0-9_]+'
+      scope: constant.numeric.integer.prolog
+      push: [compound-term|2, value-without-comma|0, number|0]
+      pop: true
+    - match: '\b[A-Z][[:alpha:]0-9_]*\b|\b_[[:alpha:]0-9_]+\b'
+      scope: variable.parameter.prolog
+      push: [compound-term|2, value-without-comma|0]
+      pop: true
+    - match: '_'
+      scope: language.constant.underscore.prolog
+      push: [compound-term|2, value-without-comma|0]
+      pop: true
+    - match: '"'
+      scope: meta.string.prolog string.quoted.double.prolog punctuation.definition.string.begin.prolog
+      push: [compound-term|2, value-without-comma|0, string|0]
+      pop: true
+    - match: '\['
+      scope: punctuation.section.brackets.begin.prolog
+      push: [compound-term|2, value-without-comma|0, list|0]
+      pop: true
+    - match: '\{'
+      scope: punctuation.section.braces.begin.prolog
+      push: [compound-term|2, value-without-comma|0, set|0]
+      pop: true
+    - match: '\+|-'
+      scope: keyword.operator.arithmetic.prolog
+      push: [compound-term|2, value-without-comma|0, single-value|0]
+      pop: true
+    - match: '\\\+'
+      scope: keyword.control.negation.prolog
+      push: [compound-term|2, value-without-comma|0, single-value|0]
+      pop: true
+    - match: '\('
+      scope: punctuation.section.group.begin.prolog
+      push: [compound-term|2, value-without-comma|0, single-value|1]
+      pop: true
+    - match: '\)'
+      scope: punctuation.section.parens.end.prolog
+      pop: true
+    - match: '\S'
+      scope: invalid.illegal.prolog
+      pop: true
+  # Rule: compound-term
+  compound-term|2:
+    - match: ','
+      scope: punctuation.separator.sequence.prolog
+      push: value-without-comma|1
+    - match: '\)'
+      scope: punctuation.section.parens.end.prolog
+      pop: true
+    - match: '\S'
+      scope: invalid.illegal.prolog
+      pop: true
+  # Rule: fact
+  fact|0:
+    - match: ':-'
+      scope: keyword.operator.definition.begin.prolog
+      push: fact|1
+      pop: true
+    - match: '\b[a-z][[:alpha:]0-9_]*\b'
+      scope: meta.path.prolog variable.function.functor.prolog
+      push: [fact|2, value|0, compound-term|0]
+      pop: true
+    - match: ''''
+      scope: meta.path.prolog variable.function.functor.prolog
+      push: [fact|2, value|0, compound-term|0, atom-functor|meta, atom-string|0]
+      pop: true
+    - match: '([~^&*\-+=|\\/<>][~^&*\-+=|\\/<>.,]*)(\()'
+      captures:
+        1: constant.character.prolog.prolog
+        2: punctuation.section.parens.begin.prolog
+      push: [fact|2, value|0, operator-compound-term|0]
+      pop: true
+    - match: '!'
+      scope: keyword.control.cut.prolog
+      push: [fact|2, value|0]
+      pop: true
+    - match: '(0b)[01_]+'
+      scope: constant.numeric.integer.binary.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+      push: [fact|2, value|0]
+      pop: true
+    - match: '(0x)[\h_]+'
+      scope: constant.numeric.integer.hexadecimal.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+      push: [fact|2, value|0]
+      pop: true
+    - match: '(0o)[0-7_]+'
+      scope: constant.numeric.integer.octal.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+      push: [fact|2, value|0]
+      pop: true
+    - match: '([0-9]{1,2})('')[0-9a-z]+'
+      scope: constant.numeric.integer.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+        2: punctuation.separator.base.prolog
+      push: [fact|2, value|0]
+      pop: true
+    - match: '[0-9]+\.[0-9]+'
+      scope: constant.numeric.float.prolog
+      push: [fact|2, value|0]
+      pop: true
+    - match: '[+-]?[0-9_]+'
+      scope: constant.numeric.integer.prolog
+      push: [fact|2, value|0, number|0]
+      pop: true
+    - match: '\b[A-Z][[:alpha:]0-9_]*\b|\b_[[:alpha:]0-9_]+\b'
+      scope: variable.parameter.prolog
+      push: [fact|2, value|0]
+      pop: true
+    - match: '_'
+      scope: language.constant.underscore.prolog
+      push: [fact|2, value|0]
+      pop: true
+    - match: '"'
+      scope: meta.string.prolog string.quoted.double.prolog punctuation.definition.string.begin.prolog
+      push: [fact|2, value|0, string|0]
+      pop: true
+    - match: '\['
+      scope: punctuation.section.brackets.begin.prolog
+      push: [fact|2, value|0, list|0]
+      pop: true
+    - match: '\{'
+      scope: punctuation.section.braces.begin.prolog
+      push: [fact|2, value|0, set|0]
+      pop: true
+    - match: '\+|-'
+      scope: keyword.operator.arithmetic.prolog
+      push: [fact|2, value|0, single-value|0]
+      pop: true
+    - match: '\\\+'
+      scope: keyword.control.negation.prolog
+      push: [fact|2, value|0, single-value|0]
+      pop: true
+    - match: '\('
+      scope: punctuation.section.group.begin.prolog
+      push: [fact|2, value|0, single-value|1]
+      pop: true
+    - match: '\S'
+      scope: invalid.illegal.prolog
+      pop: true
+  # Rule: fact
+  fact|1:
+    - match: '\b[a-z][[:alpha:]0-9_]*\b'
+      scope: meta.path.prolog variable.function.functor.prolog
+      push: [fact|2, value|0, compound-term|0]
+      pop: true
+    - match: ''''
+      scope: meta.path.prolog variable.function.functor.prolog
+      push: [fact|2, value|0, compound-term|0, atom-functor|meta, atom-string|0]
+      pop: true
+    - match: '([~^&*\-+=|\\/<>][~^&*\-+=|\\/<>.,]*)(\()'
+      captures:
+        1: constant.character.prolog.prolog
+        2: punctuation.section.parens.begin.prolog
+      push: [fact|2, value|0, operator-compound-term|0]
+      pop: true
+    - match: '!'
+      scope: keyword.control.cut.prolog
+      push: [fact|2, value|0]
+      pop: true
+    - match: '(0b)[01_]+'
+      scope: constant.numeric.integer.binary.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+      push: [fact|2, value|0]
+      pop: true
+    - match: '(0x)[\h_]+'
+      scope: constant.numeric.integer.hexadecimal.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+      push: [fact|2, value|0]
+      pop: true
+    - match: '(0o)[0-7_]+'
+      scope: constant.numeric.integer.octal.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+      push: [fact|2, value|0]
+      pop: true
+    - match: '([0-9]{1,2})('')[0-9a-z]+'
+      scope: constant.numeric.integer.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+        2: punctuation.separator.base.prolog
+      push: [fact|2, value|0]
+      pop: true
+    - match: '[0-9]+\.[0-9]+'
+      scope: constant.numeric.float.prolog
+      push: [fact|2, value|0]
+      pop: true
+    - match: '[+-]?[0-9_]+'
+      scope: constant.numeric.integer.prolog
+      push: [fact|2, value|0, number|0]
+      pop: true
+    - match: '\b[A-Z][[:alpha:]0-9_]*\b|\b_[[:alpha:]0-9_]+\b'
+      scope: variable.parameter.prolog
+      push: [fact|2, value|0]
+      pop: true
+    - match: '_'
+      scope: language.constant.underscore.prolog
+      push: [fact|2, value|0]
+      pop: true
+    - match: '"'
+      scope: meta.string.prolog string.quoted.double.prolog punctuation.definition.string.begin.prolog
+      push: [fact|2, value|0, string|0]
+      pop: true
+    - match: '\['
+      scope: punctuation.section.brackets.begin.prolog
+      push: [fact|2, value|0, list|0]
+      pop: true
+    - match: '\{'
+      scope: punctuation.section.braces.begin.prolog
+      push: [fact|2, value|0, set|0]
+      pop: true
+    - match: '\+|-'
+      scope: keyword.operator.arithmetic.prolog
+      push: [fact|2, value|0, single-value|0]
+      pop: true
+    - match: '\\\+'
+      scope: keyword.control.negation.prolog
+      push: [fact|2, value|0, single-value|0]
+      pop: true
+    - match: '\('
+      scope: punctuation.section.group.begin.prolog
+      push: [fact|2, value|0, single-value|1]
+      pop: true
+    - match: '\S'
+      scope: invalid.illegal.prolog
+      pop: true
+  # Rule: fact
+  fact|2:
+    - match: '\.'
+      scope: keyword.operator.definition.end.prolog
+      pop: true
+    - match: '\S'
+      scope: invalid.illegal.prolog
+      pop: true
+  # Rule: list
+  list|0:
+    - match: '\b[a-z][[:alpha:]0-9_]*\b'
+      scope: meta.path.prolog variable.function.functor.prolog
+      push: [list|1, value-without-comma|0, compound-term|0]
+      pop: true
+    - match: ''''
+      scope: meta.path.prolog variable.function.functor.prolog
+      push: [list|1, value-without-comma|0, compound-term|0, atom-functor|meta, atom-string|0]
+      pop: true
+    - match: '([~^&*\-+=|\\/<>][~^&*\-+=|\\/<>.,]*)(\()'
+      captures:
+        1: constant.character.prolog.prolog
+        2: punctuation.section.parens.begin.prolog
+      push: [list|1, value-without-comma|0, operator-compound-term|0]
+      pop: true
+    - match: '!'
+      scope: keyword.control.cut.prolog
+      push: [list|1, value-without-comma|0]
+      pop: true
+    - match: '(0b)[01_]+'
+      scope: constant.numeric.integer.binary.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+      push: [list|1, value-without-comma|0]
+      pop: true
+    - match: '(0x)[\h_]+'
+      scope: constant.numeric.integer.hexadecimal.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+      push: [list|1, value-without-comma|0]
+      pop: true
+    - match: '(0o)[0-7_]+'
+      scope: constant.numeric.integer.octal.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+      push: [list|1, value-without-comma|0]
+      pop: true
+    - match: '([0-9]{1,2})('')[0-9a-z]+'
+      scope: constant.numeric.integer.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+        2: punctuation.separator.base.prolog
+      push: [list|1, value-without-comma|0]
+      pop: true
+    - match: '[0-9]+\.[0-9]+'
+      scope: constant.numeric.float.prolog
+      push: [list|1, value-without-comma|0]
+      pop: true
+    - match: '[+-]?[0-9_]+'
+      scope: constant.numeric.integer.prolog
+      push: [list|1, value-without-comma|0, number|0]
+      pop: true
+    - match: '\b[A-Z][[:alpha:]0-9_]*\b|\b_[[:alpha:]0-9_]+\b'
+      scope: variable.parameter.prolog
+      push: [list|1, value-without-comma|0]
+      pop: true
+    - match: '_'
+      scope: language.constant.underscore.prolog
+      push: [list|1, value-without-comma|0]
+      pop: true
+    - match: '"'
+      scope: meta.string.prolog string.quoted.double.prolog punctuation.definition.string.begin.prolog
+      push: [list|1, value-without-comma|0, string|0]
+      pop: true
+    - match: '\['
+      scope: punctuation.section.brackets.begin.prolog
+      push: [list|1, value-without-comma|0, list|0]
+      pop: true
+    - match: '\{'
+      scope: punctuation.section.braces.begin.prolog
+      push: [list|1, value-without-comma|0, set|0]
+      pop: true
+    - match: '\+|-'
+      scope: keyword.operator.arithmetic.prolog
+      push: [list|1, value-without-comma|0, single-value|0]
+      pop: true
+    - match: '\\\+'
+      scope: keyword.control.negation.prolog
+      push: [list|1, value-without-comma|0, single-value|0]
+      pop: true
+    - match: '\('
+      scope: punctuation.section.group.begin.prolog
+      push: [list|1, value-without-comma|0, single-value|1]
+      pop: true
+    - match: '\]'
+      scope: punctuation.section.brackets.end.prolog
+      pop: true
+    - match: '\S'
+      scope: invalid.illegal.prolog
+      pop: true
+  # Rule: list
+  list|1:
+    - match: ','
+      scope: punctuation.separator.sequence.prolog
+      push: value-without-comma|1
+    - match: '\|'
+      scope: punctuation.separator.sequence.prolog
+      push: list|2
+      pop: true
+    - match: '\]'
+      scope: punctuation.section.brackets.end.prolog
+      pop: true
+    - match: '\S'
+      scope: invalid.illegal.prolog
+      pop: true
+  # Rule: list
+  list|2:
+    - match: '\b[a-z][[:alpha:]0-9_]*\b'
+      scope: meta.path.prolog variable.function.functor.prolog
+      push: [list|3, value-without-comma|0, compound-term|0]
+      pop: true
+    - match: ''''
+      scope: meta.path.prolog variable.function.functor.prolog
+      push: [list|3, value-without-comma|0, compound-term|0, atom-functor|meta, atom-string|0]
+      pop: true
+    - match: '([~^&*\-+=|\\/<>][~^&*\-+=|\\/<>.,]*)(\()'
+      captures:
+        1: constant.character.prolog.prolog
+        2: punctuation.section.parens.begin.prolog
+      push: [list|3, value-without-comma|0, operator-compound-term|0]
+      pop: true
+    - match: '!'
+      scope: keyword.control.cut.prolog
+      push: [list|3, value-without-comma|0]
+      pop: true
+    - match: '(0b)[01_]+'
+      scope: constant.numeric.integer.binary.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+      push: [list|3, value-without-comma|0]
+      pop: true
+    - match: '(0x)[\h_]+'
+      scope: constant.numeric.integer.hexadecimal.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+      push: [list|3, value-without-comma|0]
+      pop: true
+    - match: '(0o)[0-7_]+'
+      scope: constant.numeric.integer.octal.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+      push: [list|3, value-without-comma|0]
+      pop: true
+    - match: '([0-9]{1,2})('')[0-9a-z]+'
+      scope: constant.numeric.integer.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+        2: punctuation.separator.base.prolog
+      push: [list|3, value-without-comma|0]
+      pop: true
+    - match: '[0-9]+\.[0-9]+'
+      scope: constant.numeric.float.prolog
+      push: [list|3, value-without-comma|0]
+      pop: true
+    - match: '[+-]?[0-9_]+'
+      scope: constant.numeric.integer.prolog
+      push: [list|3, value-without-comma|0, number|0]
+      pop: true
+    - match: '\b[A-Z][[:alpha:]0-9_]*\b|\b_[[:alpha:]0-9_]+\b'
+      scope: variable.parameter.prolog
+      push: [list|3, value-without-comma|0]
+      pop: true
+    - match: '_'
+      scope: language.constant.underscore.prolog
+      push: [list|3, value-without-comma|0]
+      pop: true
+    - match: '"'
+      scope: meta.string.prolog string.quoted.double.prolog punctuation.definition.string.begin.prolog
+      push: [list|3, value-without-comma|0, string|0]
+      pop: true
+    - match: '\['
+      scope: punctuation.section.brackets.begin.prolog
+      push: [list|3, value-without-comma|0, list|0]
+      pop: true
+    - match: '\{'
+      scope: punctuation.section.braces.begin.prolog
+      push: [list|3, value-without-comma|0, set|0]
+      pop: true
+    - match: '\+|-'
+      scope: keyword.operator.arithmetic.prolog
+      push: [list|3, value-without-comma|0, single-value|0]
+      pop: true
+    - match: '\\\+'
+      scope: keyword.control.negation.prolog
+      push: [list|3, value-without-comma|0, single-value|0]
+      pop: true
+    - match: '\('
+      scope: punctuation.section.group.begin.prolog
+      push: [list|3, value-without-comma|0, single-value|1]
+      pop: true
+    - match: '\S'
+      scope: invalid.illegal.prolog
+      pop: true
+  # Rule: list
+  list|3:
+    - match: '\]'
+      scope: punctuation.section.brackets.end.prolog
+      pop: true
+    - match: '\S'
+      scope: invalid.illegal.prolog
+      pop: true
+  # Rule: main
+  main:
+    - match: '^#!'
+      scope: comment.line.number-sign.prolog punctuation.definition.comment.number-sign.prolog
+      push: shebang|0
+    - match: '\b[a-z][[:alpha:]0-9_]*\b'
+      scope: entity.name.predicate.prolog
+      push: rule|0
+    - match: ''''
+      scope: entity.name.predicate.prolog
+      push: [rule|0, atom-entity|meta, atom-string|0]
+    - match: '(?=\S)'
+      push: fact|0
+    - match: '(?=\S)'
+      pop: true
+  # Rule: multi-line-comment['SWI']
+  multi-line-comment@J1NXSSdd|0:
+    - meta_content_scope: comment.block.nested.prolog
+    - match: '/\*(\*(?!/))?'
+      scope: comment.block.nested.prolog punctuation.definition.comment.prolog
+      push: multi-line-comment@J1NXSSdd|0
+    - match: '\*/'
+      scope: comment.block.nested.prolog punctuation.definition.comment.prolog
+      pop: true
+  # Rule: number
+  number|0:
+    - match: '[0-9_]+'
+      scope: constant.numeric.integer.prolog
+    - match: '(?=\S)'
+      pop: true
+  # Rule: operator-compound-term
+  operator-compound-term|0:
+    - match: '\b[a-z][[:alpha:]0-9_]*\b'
+      scope: meta.path.prolog variable.function.functor.prolog
+      push: [operator-compound-term|1, value-without-comma|0, compound-term|0]
+      pop: true
+    - match: ''''
+      scope: meta.path.prolog variable.function.functor.prolog
+      push: [operator-compound-term|1, value-without-comma|0, compound-term|0, atom-functor|meta, atom-string|0]
+      pop: true
+    - match: '([~^&*\-+=|\\/<>][~^&*\-+=|\\/<>.,]*)(\()'
+      captures:
+        1: constant.character.prolog.prolog
+        2: punctuation.section.parens.begin.prolog
+      push: [operator-compound-term|1, value-without-comma|0, operator-compound-term|0]
+      pop: true
+    - match: '!'
+      scope: keyword.control.cut.prolog
+      push: [operator-compound-term|1, value-without-comma|0]
+      pop: true
+    - match: '(0b)[01_]+'
+      scope: constant.numeric.integer.binary.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+      push: [operator-compound-term|1, value-without-comma|0]
+      pop: true
+    - match: '(0x)[\h_]+'
+      scope: constant.numeric.integer.hexadecimal.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+      push: [operator-compound-term|1, value-without-comma|0]
+      pop: true
+    - match: '(0o)[0-7_]+'
+      scope: constant.numeric.integer.octal.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+      push: [operator-compound-term|1, value-without-comma|0]
+      pop: true
+    - match: '([0-9]{1,2})('')[0-9a-z]+'
+      scope: constant.numeric.integer.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+        2: punctuation.separator.base.prolog
+      push: [operator-compound-term|1, value-without-comma|0]
+      pop: true
+    - match: '[0-9]+\.[0-9]+'
+      scope: constant.numeric.float.prolog
+      push: [operator-compound-term|1, value-without-comma|0]
+      pop: true
+    - match: '[+-]?[0-9_]+'
+      scope: constant.numeric.integer.prolog
+      push: [operator-compound-term|1, value-without-comma|0, number|0]
+      pop: true
+    - match: '\b[A-Z][[:alpha:]0-9_]*\b|\b_[[:alpha:]0-9_]+\b'
+      scope: variable.parameter.prolog
+      push: [operator-compound-term|1, value-without-comma|0]
+      pop: true
+    - match: '_'
+      scope: language.constant.underscore.prolog
+      push: [operator-compound-term|1, value-without-comma|0]
+      pop: true
+    - match: '"'
+      scope: meta.string.prolog string.quoted.double.prolog punctuation.definition.string.begin.prolog
+      push: [operator-compound-term|1, value-without-comma|0, string|0]
+      pop: true
+    - match: '\['
+      scope: punctuation.section.brackets.begin.prolog
+      push: [operator-compound-term|1, value-without-comma|0, list|0]
+      pop: true
+    - match: '\{'
+      scope: punctuation.section.braces.begin.prolog
+      push: [operator-compound-term|1, value-without-comma|0, set|0]
+      pop: true
+    - match: '\+|-'
+      scope: keyword.operator.arithmetic.prolog
+      push: [operator-compound-term|1, value-without-comma|0, single-value|0]
+      pop: true
+    - match: '\\\+'
+      scope: keyword.control.negation.prolog
+      push: [operator-compound-term|1, value-without-comma|0, single-value|0]
+      pop: true
+    - match: '\('
+      scope: punctuation.section.group.begin.prolog
+      push: [operator-compound-term|1, value-without-comma|0, single-value|1]
+      pop: true
+    - match: '\)'
+      scope: punctuation.section.parans.end.prolog
+      pop: true
+    - match: '\S'
+      scope: invalid.illegal.prolog
+      pop: true
+  # Rule: operator-compound-term
+  operator-compound-term|1:
+    - match: ','
+      scope: punctuation.separator.sequence.prolog
+      push: value-without-comma|1
+    - match: '\)'
+      scope: punctuation.section.parans.end.prolog
+      pop: true
+    - match: '\S'
+      scope: invalid.illegal.prolog
+      pop: true
+  # Rule: prototype
+  prototype:
+    - match: '(%+).*\n?'
+      scope: comment.line.percentage.prolog
+      captures:
+        1: punctuation.definition.comment.prolog
+    - match: '/\*(\*(?!/))?'
+      scope: comment.block.nested.prolog punctuation.definition.comment.prolog
+      push: multi-line-comment@J1NXSSdd|0
+  # Rule: rule
+  rule|0:
+    - match: '\('
+      scope: punctuation.section.parens.begin.prolog
+      push: [rule|1, compound-term|1]
+      pop: true
+    - match: ':-'
+      scope: keyword.operator.definition.begin.prolog
+      push: rule|2
+      pop: true
+    - match: '\.'
+      scope: keyword.operator.definition.end.prolog
+      pop: true
+    - match: '\S'
+      scope: invalid.illegal.prolog
+      pop: true
+  # Rule: rule
+  rule|1:
+    - match: ':-'
+      scope: keyword.operator.definition.begin.prolog
+      push: rule|2
+      pop: true
+    - match: '\.'
+      scope: keyword.operator.definition.end.prolog
+      pop: true
+    - match: '\S'
+      scope: invalid.illegal.prolog
+      pop: true
+  # Rule: rule
+  rule|2:
+    - match: '\b[a-z][[:alpha:]0-9_]*\b'
+      scope: meta.path.prolog variable.function.functor.prolog
+      push: [rule|3, value|0, compound-term|0]
+      pop: true
+    - match: ''''
+      scope: meta.path.prolog variable.function.functor.prolog
+      push: [rule|3, value|0, compound-term|0, atom-functor|meta, atom-string|0]
+      pop: true
+    - match: '([~^&*\-+=|\\/<>][~^&*\-+=|\\/<>.,]*)(\()'
+      captures:
+        1: constant.character.prolog.prolog
+        2: punctuation.section.parens.begin.prolog
+      push: [rule|3, value|0, operator-compound-term|0]
+      pop: true
+    - match: '!'
+      scope: keyword.control.cut.prolog
+      push: [rule|3, value|0]
+      pop: true
+    - match: '(0b)[01_]+'
+      scope: constant.numeric.integer.binary.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+      push: [rule|3, value|0]
+      pop: true
+    - match: '(0x)[\h_]+'
+      scope: constant.numeric.integer.hexadecimal.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+      push: [rule|3, value|0]
+      pop: true
+    - match: '(0o)[0-7_]+'
+      scope: constant.numeric.integer.octal.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+      push: [rule|3, value|0]
+      pop: true
+    - match: '([0-9]{1,2})('')[0-9a-z]+'
+      scope: constant.numeric.integer.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+        2: punctuation.separator.base.prolog
+      push: [rule|3, value|0]
+      pop: true
+    - match: '[0-9]+\.[0-9]+'
+      scope: constant.numeric.float.prolog
+      push: [rule|3, value|0]
+      pop: true
+    - match: '[+-]?[0-9_]+'
+      scope: constant.numeric.integer.prolog
+      push: [rule|3, value|0, number|0]
+      pop: true
+    - match: '\b[A-Z][[:alpha:]0-9_]*\b|\b_[[:alpha:]0-9_]+\b'
+      scope: variable.parameter.prolog
+      push: [rule|3, value|0]
+      pop: true
+    - match: '_'
+      scope: language.constant.underscore.prolog
+      push: [rule|3, value|0]
+      pop: true
+    - match: '"'
+      scope: meta.string.prolog string.quoted.double.prolog punctuation.definition.string.begin.prolog
+      push: [rule|3, value|0, string|0]
+      pop: true
+    - match: '\['
+      scope: punctuation.section.brackets.begin.prolog
+      push: [rule|3, value|0, list|0]
+      pop: true
+    - match: '\{'
+      scope: punctuation.section.braces.begin.prolog
+      push: [rule|3, value|0, set|0]
+      pop: true
+    - match: '\+|-'
+      scope: keyword.operator.arithmetic.prolog
+      push: [rule|3, value|0, single-value|0]
+      pop: true
+    - match: '\\\+'
+      scope: keyword.control.negation.prolog
+      push: [rule|3, value|0, single-value|0]
+      pop: true
+    - match: '\('
+      scope: punctuation.section.group.begin.prolog
+      push: [rule|3, value|0, single-value|1]
+      pop: true
+    - match: '\S'
+      scope: invalid.illegal.prolog
+      pop: true
+  # Rule: rule
+  rule|3:
+    - match: '\.'
+      scope: keyword.operator.definition.end.prolog
+      pop: true
+    - match: '\S'
+      scope: invalid.illegal.prolog
+      pop: true
+  # Rule: set
+  set|0:
+    - match: '\b[a-z][[:alpha:]0-9_]*\b'
+      scope: meta.path.prolog variable.function.functor.prolog
+      push: [set|1, value-without-comma|0, compound-term|0]
+      pop: true
+    - match: ''''
+      scope: meta.path.prolog variable.function.functor.prolog
+      push: [set|1, value-without-comma|0, compound-term|0, atom-functor|meta, atom-string|0]
+      pop: true
+    - match: '([~^&*\-+=|\\/<>][~^&*\-+=|\\/<>.,]*)(\()'
+      captures:
+        1: constant.character.prolog.prolog
+        2: punctuation.section.parens.begin.prolog
+      push: [set|1, value-without-comma|0, operator-compound-term|0]
+      pop: true
+    - match: '!'
+      scope: keyword.control.cut.prolog
+      push: [set|1, value-without-comma|0]
+      pop: true
+    - match: '(0b)[01_]+'
+      scope: constant.numeric.integer.binary.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+      push: [set|1, value-without-comma|0]
+      pop: true
+    - match: '(0x)[\h_]+'
+      scope: constant.numeric.integer.hexadecimal.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+      push: [set|1, value-without-comma|0]
+      pop: true
+    - match: '(0o)[0-7_]+'
+      scope: constant.numeric.integer.octal.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+      push: [set|1, value-without-comma|0]
+      pop: true
+    - match: '([0-9]{1,2})('')[0-9a-z]+'
+      scope: constant.numeric.integer.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+        2: punctuation.separator.base.prolog
+      push: [set|1, value-without-comma|0]
+      pop: true
+    - match: '[0-9]+\.[0-9]+'
+      scope: constant.numeric.float.prolog
+      push: [set|1, value-without-comma|0]
+      pop: true
+    - match: '[+-]?[0-9_]+'
+      scope: constant.numeric.integer.prolog
+      push: [set|1, value-without-comma|0, number|0]
+      pop: true
+    - match: '\b[A-Z][[:alpha:]0-9_]*\b|\b_[[:alpha:]0-9_]+\b'
+      scope: variable.parameter.prolog
+      push: [set|1, value-without-comma|0]
+      pop: true
+    - match: '_'
+      scope: language.constant.underscore.prolog
+      push: [set|1, value-without-comma|0]
+      pop: true
+    - match: '"'
+      scope: meta.string.prolog string.quoted.double.prolog punctuation.definition.string.begin.prolog
+      push: [set|1, value-without-comma|0, string|0]
+      pop: true
+    - match: '\['
+      scope: punctuation.section.brackets.begin.prolog
+      push: [set|1, value-without-comma|0, list|0]
+      pop: true
+    - match: '\{'
+      scope: punctuation.section.braces.begin.prolog
+      push: [set|1, value-without-comma|0, set|0]
+      pop: true
+    - match: '\+|-'
+      scope: keyword.operator.arithmetic.prolog
+      push: [set|1, value-without-comma|0, single-value|0]
+      pop: true
+    - match: '\\\+'
+      scope: keyword.control.negation.prolog
+      push: [set|1, value-without-comma|0, single-value|0]
+      pop: true
+    - match: '\('
+      scope: punctuation.section.group.begin.prolog
+      push: [set|1, value-without-comma|0, single-value|1]
+      pop: true
+    - match: '\}'
+      scope: punctuation.section.braces.begin.prolog
+      pop: true
+    - match: '\S'
+      scope: invalid.illegal.prolog
+      pop: true
+  # Rule: set
+  set|1:
+    - match: ','
+      scope: punctuation.separator.sequence.prolog
+      push: value-without-comma|1
+    - match: '\}'
+      scope: punctuation.section.braces.begin.prolog
+      pop: true
+    - match: '\S'
+      scope: invalid.illegal.prolog
+      pop: true
+  # Rule: shebang
+  shebang|0:
+    - meta_content_scope: comment.line.number-sign.prolog
+    - match: '$\n?'
+      scope: comment.line.number-sign.prolog
+      pop: true
+  # Rule: single-value
+  single-value|0:
+    - match: '\b[a-z][[:alpha:]0-9_]*\b'
+      scope: meta.path.prolog variable.function.functor.prolog
+      push: compound-term|0
+      pop: true
+    - match: ''''
+      scope: meta.path.prolog variable.function.functor.prolog
+      push: [compound-term|0, atom-functor|meta, atom-string|0]
+      pop: true
+    - match: '([~^&*\-+=|\\/<>][~^&*\-+=|\\/<>.,]*)(\()'
+      captures:
+        1: constant.character.prolog.prolog
+        2: punctuation.section.parens.begin.prolog
+      push: operator-compound-term|0
+      pop: true
+    - match: '!'
+      scope: keyword.control.cut.prolog
+      pop: true
+    - match: '(0b)[01_]+'
+      scope: constant.numeric.integer.binary.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+      pop: true
+    - match: '(0x)[\h_]+'
+      scope: constant.numeric.integer.hexadecimal.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+      pop: true
+    - match: '(0o)[0-7_]+'
+      scope: constant.numeric.integer.octal.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+      pop: true
+    - match: '([0-9]{1,2})('')[0-9a-z]+'
+      scope: constant.numeric.integer.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+        2: punctuation.separator.base.prolog
+      pop: true
+    - match: '[0-9]+\.[0-9]+'
+      scope: constant.numeric.float.prolog
+      pop: true
+    - match: '[+-]?[0-9_]+'
+      scope: constant.numeric.integer.prolog
+      push: number|0
+      pop: true
+    - match: '\b[A-Z][[:alpha:]0-9_]*\b|\b_[[:alpha:]0-9_]+\b'
+      scope: variable.parameter.prolog
+      pop: true
+    - match: '_'
+      scope: language.constant.underscore.prolog
+      pop: true
+    - match: '"'
+      scope: meta.string.prolog string.quoted.double.prolog punctuation.definition.string.begin.prolog
+      push: string|0
+      pop: true
+    - match: '\['
+      scope: punctuation.section.brackets.begin.prolog
+      push: list|0
+      pop: true
+    - match: '\{'
+      scope: punctuation.section.braces.begin.prolog
+      push: set|0
+      pop: true
+    - match: '\+|-'
+      scope: keyword.operator.arithmetic.prolog
+    - match: '\\\+'
+      scope: keyword.control.negation.prolog
+    - match: '\('
+      scope: punctuation.section.group.begin.prolog
+      push: single-value|1
+      pop: true
+    - match: '\S'
+      scope: invalid.illegal.prolog
+      pop: true
+  # Rule: single-value
+  single-value|1:
+    - match: '\b[a-z][[:alpha:]0-9_]*\b'
+      scope: meta.path.prolog variable.function.functor.prolog
+      push: [single-value|2, value|0, compound-term|0]
+      pop: true
+    - match: ''''
+      scope: meta.path.prolog variable.function.functor.prolog
+      push: [single-value|2, value|0, compound-term|0, atom-functor|meta, atom-string|0]
+      pop: true
+    - match: '([~^&*\-+=|\\/<>][~^&*\-+=|\\/<>.,]*)(\()'
+      captures:
+        1: constant.character.prolog.prolog
+        2: punctuation.section.parens.begin.prolog
+      push: [single-value|2, value|0, operator-compound-term|0]
+      pop: true
+    - match: '!'
+      scope: keyword.control.cut.prolog
+      push: [single-value|2, value|0]
+      pop: true
+    - match: '(0b)[01_]+'
+      scope: constant.numeric.integer.binary.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+      push: [single-value|2, value|0]
+      pop: true
+    - match: '(0x)[\h_]+'
+      scope: constant.numeric.integer.hexadecimal.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+      push: [single-value|2, value|0]
+      pop: true
+    - match: '(0o)[0-7_]+'
+      scope: constant.numeric.integer.octal.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+      push: [single-value|2, value|0]
+      pop: true
+    - match: '([0-9]{1,2})('')[0-9a-z]+'
+      scope: constant.numeric.integer.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+        2: punctuation.separator.base.prolog
+      push: [single-value|2, value|0]
+      pop: true
+    - match: '[0-9]+\.[0-9]+'
+      scope: constant.numeric.float.prolog
+      push: [single-value|2, value|0]
+      pop: true
+    - match: '[+-]?[0-9_]+'
+      scope: constant.numeric.integer.prolog
+      push: [single-value|2, value|0, number|0]
+      pop: true
+    - match: '\b[A-Z][[:alpha:]0-9_]*\b|\b_[[:alpha:]0-9_]+\b'
+      scope: variable.parameter.prolog
+      push: [single-value|2, value|0]
+      pop: true
+    - match: '_'
+      scope: language.constant.underscore.prolog
+      push: [single-value|2, value|0]
+      pop: true
+    - match: '"'
+      scope: meta.string.prolog string.quoted.double.prolog punctuation.definition.string.begin.prolog
+      push: [single-value|2, value|0, string|0]
+      pop: true
+    - match: '\['
+      scope: punctuation.section.brackets.begin.prolog
+      push: [single-value|2, value|0, list|0]
+      pop: true
+    - match: '\{'
+      scope: punctuation.section.braces.begin.prolog
+      push: [single-value|2, value|0, set|0]
+      pop: true
+    - match: '\+|-'
+      scope: keyword.operator.arithmetic.prolog
+      push: [single-value|2, value|0, single-value|0]
+      pop: true
+    - match: '\\\+'
+      scope: keyword.control.negation.prolog
+      push: [single-value|2, value|0, single-value|0]
+      pop: true
+    - match: '\('
+      scope: punctuation.section.group.begin.prolog
+      push: [single-value|2, value|0, single-value|1]
+      pop: true
+    - match: '\S'
+      scope: invalid.illegal.prolog
+      pop: true
+  # Rule: single-value
+  single-value|2:
+    - match: '\)'
+      scope: punctuation.section.group.end.prolog
+      pop: true
+    - match: '\S'
+      scope: invalid.illegal.prolog
+      pop: true
+  # Rule: string
+  string|0:
+    - meta_content_scope: meta.string.prolog string.quoted.double.prolog
+    - meta_include_prototype: false
+    - match: '\\([abcefnrstv''\"`\n\\]|x\h\h+\\?|u\h{4}|U\h{8})'
+      scope: constant.character.escape.prolog
+    - match: '"'
+      scope: meta.string.prolog string.quoted.double.prolog punctuation.definition.string.end.prolog
+      pop: true
+  # Rule: value-without-comma
+  value-without-comma|0:
+    - match: '\bis\b|>>|\^|=\.\.|=?<|>=?|==?|\*\*?|\+|->?|/|#=|\\='
+      scope: keyword.operator.prolog
+      push: single-value|0
+    - match: ';'
+      scope: keyword.operator.logical.or.prolog
+      push: single-value|0
+    - match: '->'
+      scope: keyword.operator.logical.if.prolog
+      push: single-value|0
+    - match: '(?=\S)'
+      pop: true
+  # Rule: value-without-comma
+  value-without-comma|1:
+    - match: '\b[a-z][[:alpha:]0-9_]*\b'
+      scope: meta.path.prolog variable.function.functor.prolog
+      push: [value-without-comma|0, compound-term|0]
+      pop: true
+    - match: ''''
+      scope: meta.path.prolog variable.function.functor.prolog
+      push: [value-without-comma|0, compound-term|0, atom-functor|meta, atom-string|0]
+      pop: true
+    - match: '([~^&*\-+=|\\/<>][~^&*\-+=|\\/<>.,]*)(\()'
+      captures:
+        1: constant.character.prolog.prolog
+        2: punctuation.section.parens.begin.prolog
+      push: [value-without-comma|0, operator-compound-term|0]
+      pop: true
+    - match: '!'
+      scope: keyword.control.cut.prolog
+      push: value-without-comma|0
+      pop: true
+    - match: '(0b)[01_]+'
+      scope: constant.numeric.integer.binary.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+      push: value-without-comma|0
+      pop: true
+    - match: '(0x)[\h_]+'
+      scope: constant.numeric.integer.hexadecimal.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+      push: value-without-comma|0
+      pop: true
+    - match: '(0o)[0-7_]+'
+      scope: constant.numeric.integer.octal.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+      push: value-without-comma|0
+      pop: true
+    - match: '([0-9]{1,2})('')[0-9a-z]+'
+      scope: constant.numeric.integer.prolog
+      captures:
+        1: punctuation.definition.number.base.prolog
+        2: punctuation.separator.base.prolog
+      push: value-without-comma|0
+      pop: true
+    - match: '[0-9]+\.[0-9]+'
+      scope: constant.numeric.float.prolog
+      push: value-without-comma|0
+      pop: true
+    - match: '[+-]?[0-9_]+'
+      scope: constant.numeric.integer.prolog
+      push: [value-without-comma|0, number|0]
+      pop: true
+    - match: '\b[A-Z][[:alpha:]0-9_]*\b|\b_[[:alpha:]0-9_]+\b'
+      scope: variable.parameter.prolog
+      push: value-without-comma|0
+      pop: true
+    - match: '_'
+      scope: language.constant.underscore.prolog
+      push: value-without-comma|0
+      pop: true
+    - match: '"'
+      scope: meta.string.prolog string.quoted.double.prolog punctuation.definition.string.begin.prolog
+      push: [value-without-comma|0, string|0]
+      pop: true
+    - match: '\['
+      scope: punctuation.section.brackets.begin.prolog
+      push: [value-without-comma|0, list|0]
+      pop: true
+    - match: '\{'
+      scope: punctuation.section.braces.begin.prolog
+      push: [value-without-comma|0, set|0]
+      pop: true
+    - match: '\+|-'
+      scope: keyword.operator.arithmetic.prolog
+      push: [value-without-comma|0, single-value|0]
+      pop: true
+    - match: '\\\+'
+      scope: keyword.control.negation.prolog
+      push: [value-without-comma|0, single-value|0]
+      pop: true
+    - match: '\('
+      scope: punctuation.section.group.begin.prolog
+      push: [value-without-comma|0, single-value|1]
+      pop: true
+    - match: '\S'
+      scope: invalid.illegal.prolog
+      pop: true
+  # Rule: value
+  value|0:
+    - match: '\bis\b|>>|\^|=\.\.|=?<|>=?|==?|\*\*?|\+|->?|/|#=|\\='
+      scope: keyword.operator.prolog
+      push: single-value|0
+    - match: ';'
+      scope: keyword.operator.logical.or.prolog
+      push: single-value|0
+    - match: '->'
+      scope: keyword.operator.logical.if.prolog
+      push: single-value|0
+    - match: ','
+      scope: keyword.operator.logical.and.prolog
+      push: single-value|0
+    - match: '(?=\S)'
+      pop: true
