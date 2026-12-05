@@ -261,4 +261,8 @@
   draw-edge: (stroke: .5pt, marks: "-"),
 )
 
-
+#let rect_tree = tidy-tree-graph.with(
+  draw-node: ((label,)) => (stroke: 0.4pt, label: $label$, shape: rect),
+  draw-edge: (stroke: .5pt, marks: "-"),
+  compact: true,
+)
