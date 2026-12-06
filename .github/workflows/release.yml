@@ -8,7 +8,6 @@ on:
 permissions:
   contents: write
 
-# Une seule release à la fois : un push plus récent remplace le précédent.
 concurrency:
   group: release
   cancel-in-progress: true
@@ -16,16 +15,17 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: Récupérer le dépôt
         uses: actions/checkout@v7
 
-      - name: Install gh
-        uses: actions/setup-github-cli@v1
       - name: Installer Typst
         uses: typst-community/setup-typst@v5
         with:
           typst-version: 0.15.1
+
       - name: Installer la police JetBrains Mono
         run: |
           curl -fsSL -o jetbrains-mono.zip \
@@ -47,8 +47,6 @@ jobs:
           unzip -l cours.zip
 
       - name: Publier la release
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if gh release view latest >/dev/null 2>&1; then
             gh release delete latest --yes --cleanup-tag
@@ -59,4 +57,4 @@ jobs:
 
       - name: Upload PDFs
         run: |
-          find . -name '*.pdf' -print0 | xargs -0 -I{} gh release upload latest {} --clobber
+          find L2 L3 -name '*.pdf' -print0 | xargs -0 gh release upload latest --clobber
