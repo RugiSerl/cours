@@ -82,6 +82,7 @@ $
   ]
 ]
 
+
 == Représentations des entiers signés en binaire
 === Représentation avec valeur absolue
 
