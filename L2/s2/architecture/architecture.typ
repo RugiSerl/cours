@@ -78,7 +78,7 @@ $
 #rk[
   On peut calculer la représentation binaire à partir de la représentation décimale en divisant successivement par 2.
   #figure(caption: [Méthode des divisions successives])[
-    #image("/assets/image.png", height: 100pt)
+    #image("/assets/archi_image.png", height: 100pt)
   ]
 ]
 
