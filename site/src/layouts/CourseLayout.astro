@@ -26,10 +26,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       </p>
       <h1>{course.title}</h1>
       <p class="course-meta">{course.levelDir} — {course.semesterDir.toUpperCase()} — {course.year}</p>
-      <article class="course-content" set:html={course.html} />
-        <div class="download-button">
-          <a href={`https://github.com/RugiSerl/cours/releases/download/latest/${course.slug}/${course.slug.split('/').pop()}.pdf`} class="btn" download>📄 Télécharger le PDF</a>
-        </div>
+      <div class="download-button">
+        <em>Attention : cette page web est générée automatiquement à partir des fichiers PDF de cours. Des erreurs d'affichage peuvent apparaître. Pour télécharger le fichier original, veuillez cliquer sur ce lien :</em> <br/>
+        <a href={`https://github.com/RugiSerl/cours/releases/download/latest/${course.slug.split('/').pop()}.pdf`} class="btn" download>Télécharger le PDF original</a>
+      </div>
+      <article class="course-content" set:html={course.html}></article>
     </main>
   </div>
 </BaseLayout>
