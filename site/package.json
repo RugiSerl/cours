@@ -1,0 +1,16 @@
+{
+  "name": "cours-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "content": "node scripts/build-content.mjs",
+    "predev": "npm run content",
+    "dev": "astro dev",
+    "prebuild": "npm run content",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "6.4.8"
+  }
+}

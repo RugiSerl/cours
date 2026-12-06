@@ -1,1 +1,10 @@
 *.pdf
+
+# Captures et artefacts locaux
+.openchamber/
+
+# Site Astro
+site/node_modules/
+site/dist/
+site/.astro/
+site/src/generated/

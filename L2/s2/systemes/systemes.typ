@@ -106,7 +106,7 @@ On a les règles suivantes :
 
 Voici un schéma illustratif :
 #figure(caption: [Transitions possibles entre les états d'un processus])[
-  #fletcher.diagram({
+  #diagram({
     let n = node.with(stroke: 0.4pt, shape: circle, radius: 25pt)
     let r = 70pt
     n((90deg, r), "Prêt", name: "p")

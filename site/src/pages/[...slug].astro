@@ -1,0 +1,24 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import CourseLayout from '../layouts/CourseLayout.astro';
+
+export function getStaticPaths() {
+  const dir = path.join(process.cwd(), 'src/generated');
+  const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
+
+  return manifest.courses.map((course) => {
+    const id = course.slug.replaceAll('/', '__');
+    return {
+      params: { slug: course.slug },
+      props: {
+        course: JSON.parse(fs.readFileSync(path.join(dir, 'courses', `${id}.json`), 'utf8')),
+      },
+    };
+  });
+}
+
+const { course } = Astro.props;
+---
+
+<CourseLayout course={course} />

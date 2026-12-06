@@ -1,0 +1,451 @@
+:root {
+  color-scheme: light;
+  --bg: #fdfdfc;
+  --fg: #1c1c1e;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --card: #ffffff;
+  --accent: #2563eb;
+  --code-bg: #f6f8fa;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1115;
+  --fg: #e8e8e8;
+  --muted: #9aa0a6;
+  --border: #2a2e35;
+  --card: #171a20;
+  --accent: #7aa2ff;
+  --code-bg: #1b1f27;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+a {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* En-tête */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 1.5rem;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  color: var(--fg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.icon-button {
+  display: grid;
+  width: 2.2rem;
+  height: 2.2rem;
+  place-items: center;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--fg);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  border-color: var(--accent);
+}
+
+/* Accueil */
+
+.index {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+}
+
+.index h1 {
+  margin: 0 0 0.25rem;
+  font-size: clamp(2rem, 5vw, 2.6rem);
+}
+
+.index-intro {
+  margin: 0;
+  color: var(--muted);
+}
+
+.level {
+  margin-top: 2.5rem;
+}
+
+.level h2 {
+  margin: 0;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 1.4rem;
+}
+
+.semester h3 {
+  margin: 1.5rem 0 0.6rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.course-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.course-list a {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.course-list a:hover {
+  border-color: var(--accent);
+}
+
+.course-year {
+  color: var(--muted);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+/* Page de cours */
+
+.course-layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  align-items: start;
+  gap: 2.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+.toc {
+  position: sticky;
+  top: 4.5rem;
+  max-height: calc(100vh - 6rem);
+  padding-right: 1rem;
+  overflow: auto;
+  border-right: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+.toc-toggle {
+  display: none;
+  width: 100%;
+  padding: 0.4rem 0;
+  background: none;
+  border: 0;
+  color: var(--fg);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.toc-toggle::after {
+  content: "▾";
+  float: right;
+}
+
+.toc.is-open .toc-toggle::after {
+  content: "▴";
+}
+
+.toc-content .toc-title {
+  margin: 0 0 0.6rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.toc ol {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.toc ol ol {
+  padding-left: 0.9rem;
+}
+
+.toc li {
+  margin: 0.15rem 0;
+}
+
+.toc a {
+  display: block;
+  padding: 0.15rem 0;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.toc a:hover {
+  color: var(--accent);
+}
+
+.breadcrumb {
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.breadcrumb a {
+  color: var(--muted);
+}
+
+.breadcrumb span {
+  margin: 0 0.35rem;
+}
+
+.course h1 {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  line-height: 1.15;
+}
+
+.course-meta {
+  margin: 0 0 2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Contenu Typst */
+
+.course-content {
+  overflow-wrap: break-word;
+}
+
+.course-content h2 {
+  margin-top: 2.5rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 1.6rem;
+  line-height: 1.25;
+}
+
+.course-content h3 {
+  margin-top: 1.8rem;
+  font-size: 1.25rem;
+}
+
+.course-content h4 {
+  margin-top: 1.4rem;
+  font-size: 1.05rem;
+}
+
+.course-content p {
+  margin: 0.9rem 0;
+}
+
+.course-content ul,
+.course-content ol {
+  padding-left: 1.4rem;
+}
+
+.course-content li {
+  margin: 0.25rem 0;
+}
+
+.course-content img,
+.course-content svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1rem auto;
+}
+
+.course-content figure {
+  margin: 1.5rem auto;
+  text-align: center;
+}
+
+.course-content figcaption {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.course-content table {
+  display: block;
+  max-width: 100%;
+  margin: 1.2rem auto;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.course-content th,
+.course-content td {
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--border);
+}
+
+.course-content th {
+  text-align: left;
+}
+
+.course-content code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+.course-content :not(pre) > code {
+  padding: 0.1em 0.35em;
+  background: var(--code-bg);
+  border-radius: 4px;
+}
+
+/* Les couleurs de syntaxe de Typst sont prévues pour un fond clair. */
+.course-content pre {
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+  background: #f6f8fa;
+  border: 1px solid #e1e4e8;
+  border-radius: 8px;
+  color: #24292f;
+  line-height: 1.5;
+}
+
+/* En thème sombre, on inverse le bloc pour garder les couleurs lisibles. */
+[data-theme="dark"] .course-content pre {
+  border-color: var(--border);
+  filter: invert(1) hue-rotate(180deg);
+}
+
+[data-theme="dark"] .course-content pre * {
+  filter: none;
+}
+
+.course-content pre code {
+  padding: 0;
+  background: none;
+  font-size: 0.875rem;
+}
+
+.course-content math {
+  font-size: 1.08em;
+}
+
+/* Encadrés */
+
+.callout {
+  --callout: var(--accent);
+  margin: 1.2rem 0;
+  padding: 0.9rem 1.1rem;
+  background: color-mix(in srgb, var(--callout) 8%, var(--card));
+  border-left: 4px solid var(--callout);
+  border-radius: 0 8px 8px 0;
+}
+
+.callout-title {
+  margin-bottom: 0.35rem;
+  font-weight: 700;
+}
+
+.callout-body > :first-child {
+  margin-top: 0;
+}
+
+.callout-body > :last-child {
+  margin-bottom: 0;
+}
+
+.callout.def { --callout: #2e7d32; }
+.callout.th { --callout: #6b21a8; }
+.callout.rk { --callout: #b45309; }
+.callout.rappel { --callout: #c2410c; }
+.callout.attention { --callout: #b91c1c; }
+.callout.exemple { --callout: #475569; }
+.callout.exercice { --callout: #475569; }
+.callout.custom { --callout: #475569; }
+
+.question {
+  margin: 1.2rem 0;
+  padding: 0.2rem 0 0.2rem 1rem;
+  border-left: 4px solid var(--border);
+}
+
+.question .callout-title {
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .course-layout {
+    display: block;
+    padding-top: 1rem;
+  }
+
+  .toc {
+    position: static;
+    max-height: none;
+    margin-bottom: 1.5rem;
+    padding: 0.5rem 0.8rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+
+  .toc-toggle {
+    display: block;
+  }
+
+  .toc .toc-content {
+    display: none;
+  }
+
+  .toc.is-open .toc-content {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

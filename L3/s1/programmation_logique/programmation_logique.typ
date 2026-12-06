@@ -63,22 +63,24 @@ On utilise donc un mélange des deux avec l'intelligence *neuro-symbolique*
 #exemple[
   dans l'univers des chats
 
-  #align(center)[
-    #rect()[
-      #underline[*Système expert*]
-      #rect(stroke: blue)[
-        #underline[*base de faits*]
-        - tim est un chat.
-        - tom est un chat.
-        - tim est le père de félix.
+  #figure(caption: none)[
+    #align(center)[
+      #rect()[
+        #underline[*Système expert*]
+        #rect(stroke: blue)[
+          #underline[*base de faits*]
+          - tim est un chat.
+          - tom est un chat.
+          - tim est le père de félix.
+        ]
+        #rect(stroke: yellow)[
+          #underline[*base de règles*]
+          - La propriété d'être un chat se transmet de père en fils.
+          - Tous les chats miaulent.
+        ]
       ]
-      #rect(stroke: yellow)[
-        #underline[*base de règles*]
-        - La propriété d'être un chat se transmet de père en fils.
-        - Tous les chats miaulent.
-      ]
-    ]<universchats>
-  ]
+    ]
+  ]<universchats>
 
 
   $=>$ De la base de faits initiale, en appliquant les règles avec un moteur d'inférence adapté, on peut déduire :
@@ -836,7 +838,7 @@ $=>$ Il existe 12 solutions !
 
 1. Chargement d'un solveur :
 
-#fletcher.diagram(
+#diagram(
   node((0, 0), stroke: 0.4pt, ```prolog :- lib(ic).```, name: <0>),
   node(
     (1, 0),
@@ -846,7 +848,7 @@ $=>$ Il existe 12 solutions !
   ),
   edge(<0>, <1>, "->"),
 )
-#fletcher.diagram(
+#diagram(
   node((0, 0), stroke: 0.4pt, ```prolog :- lib(fd).```, name: <0>),
   node((1, 0), stroke: 0.4pt, ```prolog fd_domain, fd_arith, fd_util, fd_chip, fd_elipsys, fd```, name: <1>),
   edge(<0>, <1>, "->"),

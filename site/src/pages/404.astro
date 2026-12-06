@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<BaseLayout title="Page introuvable — Cours">
+  <main class="index">
+    <h1>Page introuvable</h1>
+    <p class="index-intro">Cette page n’existe pas ou a été déplacée.</p>
+    <p><a href={`${base}/`}>Retour à la liste des cours</a></p>
+  </main>
+</BaseLayout>

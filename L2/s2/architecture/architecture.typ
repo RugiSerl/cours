@@ -275,7 +275,7 @@ $->$ _La bascule D est synchronisée sur *front d'horloge* alors que le verrou D
 
 Les fronts montant sont indiqués en rouge sur le graphe ci-dessous représentant l'horloge.
 #figure(caption: [Horloge])[
-  #fletcher.diagram({
+  #diagram({
     edge((-0.5, 0), (5, 0), "->")
     edge((0, 0.5), (0, -2), "->")
     node((-0.2, -0.5), $0$)
@@ -392,7 +392,7 @@ On note $E = (e_(n-1)...e_1e_0)_2$ l'état courant et $E^+ = (e_(n-1)^+...e_1^+ 
 
 On peut établir le graphe d'une machine de Moore de la même manière qu'un automate :
 #figure(caption: [Automate d'une machine de Moore])[
-  #fletcher.diagram(cell-size: 60pt, {
+  #diagram(cell-size: 60pt, {
     node((-1, 0), strong("A"), name: "A", stroke: 0.4pt, shape: circle)
     node((-1, 0.2), text(size: 8pt, $S=1$))
     node((0, -0.5), strong("B"), name: "B", stroke: 0.4pt, shape: circle)
@@ -417,7 +417,7 @@ On peut établir le graphe d'une machine de Moore de la même manière qu'un aut
 === Contrôle câblé
 Voici un exemple que nous allons par la suite implémenter :
 #figure(caption: [Exemple d'un automate de moore])[
-  #fletcher.diagram(cell-size: 100pt, {
+  #diagram(cell-size: 100pt, {
     let n = node.with(stroke: 0.4pt, shape: circle)
     n((0, 0), $A$, name: "A")
     n((1, 0), $B$, name: "B")

@@ -176,7 +176,7 @@ La *classe externe* a aussi un intérêt lors de la compilation séparée, perme
 Prenons un exemple :
 #exemple[
   #align(center)[
-    #fletcher.diagram(
+    #diagram(
       node(
         (0, 0),
         [main.c
@@ -389,7 +389,7 @@ La définition du type de la variable pointeur s’effectue en 2 étapes :
   x = 3;
   p = &x ;
   ```
-  #fletcher.diagram({
+  #diagram({
     node((0, 0), ```c &x```, name: "p", shape: rect, stroke: 0.4pt)
     node((0, -0.4), $p$)
     node((1, 0), ```c 3```, name: "x", shape: rect, stroke: 0.4pt)
@@ -412,7 +412,7 @@ La définition du type de la variable pointeur s’effectue en 2 étapes :
   *p = 1; /* ecriture dans la variable x */
   y = *p; /* lecture de la valeur de x */
   ```
-  #fletcher.diagram({
+  #diagram({
     node((0, 0), ```c &x```, name: "p", shape: rect, stroke: 0.4pt)
     node((0, -0.4), $p$)
     node((1, 0), ```c 1```, name: "x", shape: rect, stroke: 0.4pt)
@@ -432,7 +432,7 @@ Les opérations arithmétiques sur les pointeurs sont décrites ci-dessous. De n
     + : (#[```c type*```], #[```c int```]) & --> (#[```c type*```]) \
                                     (a, b) & --> ("avance (resp. recule), par rapport à" a "de" b "objets pointés par" a)
   $
-  #fletcher.diagram({
+  #diagram({
     node((0, 0), table(
       columns: 5,
       "objet", "objet", "objet", "objet", [...],
@@ -449,7 +449,7 @@ Les opérations arithmétiques sur les pointeurs sont décrites ci-dessous. De n
     - : (#[```c type*```], #[```c type*```]) & --> (#[```c type*```]) \
                                       (a, b) & --> ("nombre d'objets du type pointé qui séparent les pointeurs" a "et" b)
   $
-  #fletcher.diagram({
+  #diagram({
     node((0, 0), table(
       columns: 5,
       "objet", "objet", "objet", "objet", [...],

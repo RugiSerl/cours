@@ -182,7 +182,7 @@ On commence par séparer les états finaux des états non finaux, et on regroupe
   (6, 6, $a, b$, 130deg),
 )
 #figure(caption: [Exemple d'automate])[
-  #fletcher.diagram({
+  #diagram({
     for i in range(nodes_pos.len()) {
       let extrude = if i == 5 { (0, -2pt) } else { 0 }
       node(nodes_pos.at(i), $q_(#(i + 1))$, name: str(i + 1), stroke: 0.4pt, extrude: extrude)
@@ -195,7 +195,7 @@ On commence par séparer les états finaux des états non finaux, et on regroupe
   })
 ]
 #figure(caption: [Transformation])[
-  #fletcher.diagram({
+  #diagram({
     for i in range(nodes_pos.len()) {
       let extrude = if i == 5 { (0, -2pt) } else { 0 }
       node(nodes_pos.at(i), $q_(#(i + 1))$, name: str(i + 1), stroke: 0.4pt, extrude: extrude)
@@ -213,7 +213,7 @@ On commence par séparer les états finaux des états non finaux, et on regroupe
   })
 ]
 #figure(caption: [Automate obtenu])[
-  #fletcher.diagram({
+  #diagram({
     let edges = (
       (1, 2, $a, b$, 0deg),
       (2, 2, $a$, 130deg),
@@ -258,7 +258,7 @@ Algorithme de cette transformation :
 - Un automate fini asynchrone est reconnu par un automate fini synchrone et donc par un automate fini déterministe.
 Ex:
 #figure(caption: [Exemple d'automate asynchrone])[
-  #fletcher.diagram({
+  #diagram({
     node((0, 0), $q_0$, name: "0", stroke: 0.4pt)
     node((1, 0), $q_1$, name: "1", stroke: 0.4pt, extrude: (0pt, -2pt))
     edge((-0.7, 0), label("0"), "-|>")
@@ -291,7 +291,7 @@ Soit $alpha = (Q, T, I, F)$. On construit $beta = (Q', I', T', F')$ tel que:
 Preuve par le dessin : #bsicon("pencil")
 
 #figure(caption: [Produit de langages avec un automate])[
-  #fletcher.diagram({
+  #diagram({
     let nodes = (
       (0, 0, false),
       (0, 1, false),
@@ -340,7 +340,7 @@ Preuve par le dessin : #bsicon("pencil")
 - l'étoile de Kleene d'un langage reconnaissable est reconnaissable.
 
 #figure(caption: [Étoile de Kleene d'un langage avec un automate])[
-  #fletcher.diagram({
+  #diagram({
     let nodes = (
       (0, 0, false),
       (0, 1, false),
@@ -381,7 +381,7 @@ Preuve par le dessin : #bsicon("pencil")
 
 - l'union de deux langages reconnaissables est reconnaissable.
 #figure(caption: [Union de deux langages reconnaissables avec un automate])[
-  #fletcher.diagram({
+  #diagram({
     let nodes = (
       (0, 0, false),
       (0, 1, false),

@@ -45,10 +45,12 @@ On distingue également *plusieurs* types d'apprentissage :
   image("/assets/image-139.png"),
   caption: [Partitionnement de données (Aucun étiquetage nécessaire)],
 ) <partitionnementdonnees>
-#align(center)[
-  #grid(
-    columns: 2,
+#block[
+  #table(
+    columns: (1fr, 1fr),
     column-gutter: 50pt,
+    stroke: none,
+    align: center,
     [
       #figure(
         image("/assets/image-140.png", height: 200pt),
@@ -274,7 +276,7 @@ Mais si on veut évaluer plusieurs classes $c_0,...,c_n$ on peut étendre le tab
 // #block(breakable: false, width: 100%)[
 //   On modélise une neurone comme ceci :
 //   #figure(
-//     fletcher.diagram({
+//     diagram({
 //       node((0, 0), "", shape: circle, stroke: 0.4pt, radius: 15pt, fill: blue.lighten(75%), name: "n")
 //       node((-1, -0.5), $x_1$, name: "1")
 //       node((-1, 0.5), $x_1$, name: "2")
@@ -288,7 +290,7 @@ Mais si on veut évaluer plusieurs classes $c_0,...,c_n$ on peut étendre le tab
 
 // ]
 // #figure(caption: [Perceptron multicouche])[
-//   #fletcher.diagram({
+//   #diagram({
 //     let n_layers = 3
 //     let l_width = 4
 //     let x_spacing = 1.4

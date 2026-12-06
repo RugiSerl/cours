@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import manifest from '../generated/manifest.json';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const levels = new Map();
+
+for (const course of manifest.courses) {
+  if (!levels.has(course.levelDir)) levels.set(course.levelDir, new Map());
+  const semesters = levels.get(course.levelDir);
+  if (!semesters.has(course.semesterDir)) semesters.set(course.semesterDir, []);
+  semesters.get(course.semesterDir).push(course);
+}
+
+const semesterLabel = (value) => `Semestre ${value.replace(/^s/i, '')}`;
+---
+
+<BaseLayout title="Cours">
+  <main class="index">
+    <h1>Cours</h1>
+    <p class="index-intro">Cours de licence en informatique, en HTML.</p>
+
+    {[...levels].map(([level, semesters]) => (
+      <section class="level">
+        <h2>{level}</h2>
+        {[...semesters].map(([semester, courses]) => (
+          <section class="semester">
+            <h3>{semesterLabel(semester)}</h3>
+            <ul class="course-list">
+              {courses.map((course) => (
+                <li>
+                  <a href={`${base}/${course.slug}/`}>
+                    <span class="course-name">{course.title}</span>
+                    {course.year && <span class="course-year">{course.year}</span>}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </section>
+    ))}
+  </main>
+</BaseLayout>

@@ -99,7 +99,7 @@ Et on note $Omega(A) = Omega^+(A) union Omega^-(A)$
 
 #exemple[
   #figure(caption: [Représentation des arcs du cocycle d'une partie de $G$])[
-    #fletcher.diagram(cell-size: 100pt, {
+    #diagram(cell-size: 100pt, {
       let nodes = (
         (0, 0),
         (0, 1),
@@ -171,7 +171,7 @@ _On prendra par la suite l'exemple suivant_ :
   (1, 0),
 )
 #figure(caption: [Exemple de graphes])[
-  #fletcher.diagram(cell-size: 100pt, {
+  #diagram(cell-size: 100pt, {
     let edges = (
       (1, 4, 10deg),
       (4, 1, 10deg),
@@ -430,7 +430,7 @@ Une fois ce parcours terminé, on *transpose* la matrice d'adjacence du graphe (
   #grid(
     columns: 2,
     inset: 20pt,
-    fletcher.diagram({
+    diagram({
       for i in range(nodes_pos.len()) {
         node(nodes_pos.at(i), $#(i + 1)$, name: str(i + 1), stroke: 0.4pt)
       }
@@ -439,7 +439,7 @@ Une fois ce parcours terminé, on *transpose* la matrice d'adjacence du graphe (
         edge(label(str(from)), label(str(to)), "-|>")
       }
     }),
-    fletcher.diagram({
+    diagram({
       let red_edges = (
         (1, 6),
         (3, 6),

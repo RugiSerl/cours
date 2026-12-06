@@ -10,6 +10,13 @@
 #import "@preview/confy:0.1.0": confy
 #import "@preview/pillar:0.3.3"
 
+// Le site web est généré avec `typst compile --features html --input html=1`.
+// En PDF, ce drapeau vaut "0" et le template se comporte comme avant.
+#let is-html = sys.inputs.at("html", default: "0") == "1"
+
+// Conserve un bloc de mise en page (grille, schéma…) en SVG dans l'export HTML.
+#let html-frame(content) = if is-html { html.frame(content) } else { content }
+
 #let inline-icon(name) = bsicon(
   name,
   height: auto,
@@ -21,79 +28,124 @@
   height: 15pt,
 )
 
-#let colorBox(title, icon, color, content) = showybox(
-  frame: (
-    border-color: color.darken(50%),
-    title-color: color.lighten(60%),
-    body-color: color.lighten(80%),
-    radius: 7pt,
-  ),
-  title-style: (
-    color: black,
-    weight: "regular",
-    align: left,
-  ),
-  title: inline-icon(icon) + " " + title,
-  grid(
-    columns: 2,
-    align: horizon,
-    h(0.5em), content,
-  ),
+#let html-callout(kind, title, content) = html.div(
+  html.div(title, class: "callout-title")
+    + html.div(content, class: "callout-body"),
+  class: "callout " + kind,
 )
 
-#let def(name, content) = colorBox(
-  strong(name),
-  "bookmark",
-  green,
-  content,
-)
+#let colorBox(title, icon, color, content) = if is-html {
+  html-callout("custom", title, content)
+} else {
+  showybox(
+    frame: (
+      border-color: color.darken(50%),
+      title-color: color.lighten(60%),
+      body-color: color.lighten(80%),
+      radius: 7pt,
+    ),
+    title-style: (
+      color: black,
+      weight: "regular",
+      align: left,
+    ),
+    title: inline-icon(icon) + " " + title,
+    grid(
+      columns: 2,
+      align: horizon,
+      h(0.5em), content,
+    ),
+  )
+}
 
-#let th(name, content) = colorBox(
-  strong(name),
-  "book",
-  purple,
-  content,
-)
+#let def(name, content) = if is-html {
+  html-callout("def", name, content)
+} else {
+  colorBox(
+    strong(name),
+    "bookmark",
+    green,
+    content,
+  )
+}
 
-#let rk(content) = colorBox(
-  [*Remarque*],
-  "lightbulb",
-  yellow,
-  content,
-)
+#let th(name, content) = if is-html {
+  html-callout("th", name, content)
+} else {
+  colorBox(
+    strong(name),
+    "book",
+    purple,
+    content,
+  )
+}
 
-#let rappel(content) = colorBox(
-  [*Rappel*],
-  "alarm",
-  orange,
-  content,
-)
+#let rk(content) = if is-html {
+  html-callout("rk", [Remarque], content)
+} else {
+  colorBox(
+    [*Remarque*],
+    "lightbulb",
+    yellow,
+    content,
+  )
+}
 
-#let attention(content) = colorBox(
-  [*Attention*],
-  "exclamation-triangle",
-  red,
-  content,
-)
+#let rappel(content) = if is-html {
+  html-callout("rappel", [Rappel], content)
+} else {
+  colorBox(
+    [*Rappel*],
+    "alarm",
+    orange,
+    content,
+  )
+}
 
-#let exemple(content) = colorBox(
-  [*Exemple*],
-  "balloon",
-  gray.lighten(95%),
-  content,
-)
+#let attention(content) = if is-html {
+  html-callout("attention", [Attention], content)
+} else {
+  colorBox(
+    [*Attention*],
+    "exclamation-triangle",
+    red,
+    content,
+  )
+}
 
-#let exercice(numbering, content) = colorBox(
-  [*Exercice #numbering*],
-  "pencil",
-  gray.lighten(95%),
-  content,
-)
+#let exemple(content) = if is-html {
+  html-callout("exemple", [Exemple], content)
+} else {
+  colorBox(
+    [*Exemple*],
+    "balloon",
+    gray.lighten(95%),
+    content,
+  )
+}
 
-#let question(content) = rect(
-  stroke: (left: 2pt + gray.lighten(40%)),
-  underline[*Question*] + v(3pt) + content,
-)
+#let exercice(numbering, content) = if is-html {
+  html-callout("exercice", [Exercice #numbering], content)
+} else {
+  colorBox(
+    [*Exercice #numbering*],
+    "pencil",
+    gray.lighten(95%),
+    content,
+  )
+}
+
+#let question(content) = if is-html {
+  html.div(
+    html.div([Question], class: "callout-title") + content,
+    class: "question",
+  )
+} else {
+  rect(
+    stroke: (left: 2pt + gray.lighten(40%)),
+    underline[*Question*] + v(3pt) + content,
+  )
+}
 
 #let syntx(
   text-size: 9pt,
@@ -160,81 +212,98 @@
   show-outline: true,
   content,
 ) = {
-  let languages = codly-languages
-  languages.insert("prolog", (
-    name: "Prolog",
-    color: rgb("#2892b3"),
-    icon: box(image("icons/prolog-icon.svg", height: 150%, fit: "contain")) + h(0.3em),
-  ))
-  set raw(
-    syntaxes: "syntax/SWI-Prolog.sublime-syntax",
-    theme: "colors/GitHub.tmTheme",
-  )
-  codly(
-    languages: languages,
-    breakable: false,
-    stroke: 0.4pt + gray,
-    fill: white,
-    number-format: _ => [],
-    header-cell-args: (align: center),
-    highlighted-default-color: green.lighten(70%),
-    inset: (x: 1.5pt),
-  )
-  show raw: set text(font: "JetBrains Mono")
+  if is-html {
+    set text(size: text-size, lang: "fr")
+    set par(justify: true)
+    set table(stroke: 0.5pt)
 
-  show raw.where(block: false): it => box(
-    fill: luma(94%),
-    // stroke: 0.4pt + rgb("#bdbdbd"),
-    radius: 3pt,
-    inset: (x: 4pt),
-    outset: (y: 3.5pt, x: -1pt),
-    it,
-  )
-  show raw.where(block: true): it => syntx(
-    text-size: text-size - 3pt,
-    languages: languages,
-    it,
-  )
+    // Grilles et rectangles sont des mises en page propres au PDF :
+    // on les fige en SVG pour ne pas perdre leur contenu.
+    show grid: html-frame
+    show rect: html-frame
 
-  // show raw : it=>highlight(fill: rgb("#ececec"), radius: 2pt, stroke: 0.4pt + rgb("#bdbdbd"), bottom, it)
+    if show-outline {
+      outline()
+    }
 
-  // show: codly-init.with()
-
-  set table(stroke: 0.5pt)
-  set par(justify: true)
-  set page(
-    margin: (x: 50pt),
-    header: grid(
-      columns: (1fr,) * 2,
-      align(left)[#{
-        niveau-scolaire + if niveau-scolaire != none and auteur != none { [ -- ] } + cours
-      }],
-      align(right)[#{
-        (
-          auteur
-            + if annee != none and auteur != none { ", " }
-            + annee
-            + if annee != none { " (" + semestre + ")" } else { semestre }
-        )
-      }],
+    content
+  } else {
+    let languages = codly-languages
+    languages.insert("prolog", (
+      name: "Prolog",
+      color: rgb("#2892b3"),
+      icon: box(image("icons/prolog-icon.svg", height: 150%, fit: "contain")) + h(0.3em),
+    ))
+    set raw(
+      syntaxes: "syntax/SWI-Prolog.sublime-syntax",
+      theme: "colors/GitHub.tmTheme",
     )
-      + line(length: 100%, stroke: 0.5pt),
-    footer: line(length: 100%, stroke: 0.5pt)
-      + grid(
-        columns: (1fr,) * 3,
-        align: horizon,
-        text(size: 8pt, "Dernière mise à jour : " + fmt(datetime.today(), locale: "fr", length: "long")),
-        align(center, context counter(page).display("1")),
-      ),
-  )
-  set text(size: text-size, lang: "fr")
-  title(cours)
-  if show-outline {
-    outline()
-    pagebreak()
-  }
+    codly(
+      languages: languages,
+      breakable: false,
+      stroke: 0.4pt + gray,
+      fill: white,
+      number-format: _ => [],
+      header-cell-args: (align: center),
+      highlighted-default-color: green.lighten(70%),
+      inset: (x: 1.5pt),
+    )
+    show raw: set text(font: "JetBrains Mono")
 
-  content
+    show raw.where(block: false): it => box(
+      fill: luma(94%),
+      // stroke: 0.4pt + rgb("#bdbdbd"),
+      radius: 3pt,
+      inset: (x: 4pt),
+      outset: (y: 3.5pt, x: -1pt),
+      it,
+    )
+    show raw.where(block: true): it => syntx(
+      text-size: text-size - 3pt,
+      languages: languages,
+      it,
+    )
+
+    // show raw : it=>highlight(fill: rgb("#ececec"), radius: 2pt, stroke: 0.4pt + rgb("#bdbdbd"), bottom, it)
+
+    // show: codly-init.with()
+
+    set table(stroke: 0.5pt)
+    set par(justify: true)
+    set page(
+      margin: (x: 50pt),
+      header: grid(
+        columns: (1fr,) * 2,
+        align(left)[#{
+          niveau-scolaire + if niveau-scolaire != none and auteur != none { [ -- ] } + cours
+        }],
+        align(right)[#{
+          (
+            auteur
+              + if annee != none and auteur != none { ", " }
+              + annee
+              + if annee != none { " (" + semestre + ")" } else { semestre }
+          )
+        }],
+      )
+        + line(length: 100%, stroke: 0.5pt),
+      footer: line(length: 100%, stroke: 0.5pt)
+        + grid(
+          columns: (1fr,) * 3,
+          align: horizon,
+          text(size: 8pt, "Dernière mise à jour : " + fmt(datetime.today(), locale: "fr", length: "long")),
+          align(center, context counter(page).display("1")),
+        ),
+    )
+    set text(size: text-size, lang: "fr")
+    title(cours)
+    if show-outline {
+      outline()
+      pagebreak()
+    }
+
+    content
+  }
 }
 
 #let is-draft = sys.inputs.at("draft", default: "0") == "1"
@@ -245,24 +314,32 @@
 )
 
 #let barebone_tree(temp_show: false, body, ..args) = {
-  if is-draft and not temp_show {
+  let tree = if is-draft and not temp_show {
     box(width: 100%, height: 3cm, stroke: .5pt + gray, inset: 4pt, align(center + horizon)[#text(
       fill: gray,
     )[Tree disabled during preview mode]])
   } else {
     real_barebone_tree(body, ..args)
   }
+  html-frame(tree)
 }
 
-
-
-#let circle_tree = tidy-tree-graph.with(
-  draw-node: ((label,)) => (stroke: 0.4pt, label: $label$, shape: circle),
-  draw-edge: (stroke: .5pt, marks: "-"),
+#let circle_tree(..args) = html-frame(
+  tidy-tree-graph.with(
+    draw-node: ((label,)) => (stroke: 0.4pt, label: $label$, shape: circle),
+    draw-edge: (stroke: .5pt, marks: "-"),
+  )(..args),
 )
 
-#let rect_tree = tidy-tree-graph.with(
-  draw-node: ((label,)) => (stroke: 0.4pt, label: $label$, shape: rect),
-  draw-edge: (stroke: .5pt, marks: "-"),
-  compact: true,
+#let rect_tree(..args) = html-frame(
+  tidy-tree-graph.with(
+    draw-node: ((label,)) => (stroke: 0.4pt, label: $label$, shape: rect),
+    draw-edge: (stroke: .5pt, marks: "-"),
+    compact: true,
+  )(..args),
 )
+
+// Les documents utilisent `diagram` ; on l'enveloppe pour que le schéma
+// soit rendu en SVG dans la version web.
+#let diagram = (..args) => html-frame(fletcher.diagram(..args))
+

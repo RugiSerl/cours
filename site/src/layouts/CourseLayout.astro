@@ -1,0 +1,32 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+const { course } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<BaseLayout title={`${course.title} — Cours`} description={`${course.title} (${course.levelDir}, ${course.semesterDir.toUpperCase()})`}>
+  <Fragment slot="head">
+    <style is:inline set:html={course.typstCss}></style>
+  </Fragment>
+
+  <div class="course-layout">
+    <aside class="toc" data-toc>
+      <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-content">
+        Sommaire
+      </button>
+      <div class="toc-content" id="toc-content" set:html={course.toc} />
+    </aside>
+
+    <main class="course">
+      <p class="breadcrumb">
+        <a href={`${base}/`}>Cours</a>
+        <span aria-hidden="true">/</span>
+        {course.levelDir} · {course.semesterDir.toUpperCase()}
+      </p>
+      <h1>{course.title}</h1>
+      <p class="course-meta">{course.levelDir} — {course.semesterDir.toUpperCase()} — {course.year}</p>
+      <article class="course-content" set:html={course.html} />
+    </main>
+  </div>
+</BaseLayout>

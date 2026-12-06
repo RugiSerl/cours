@@ -1,7 +1,11 @@
 #import "../../../common/template.typ": *
-#import "@preview/curryst:0.6.0": prooftree, rule
+#import "@preview/curryst:0.6.0": prooftree as curryst-prooftree, rule
 #import "@preview/cetz:0.4.0"
 #import "@preview/cetz-venn:0.1.4": venn2
+
+// Schémas de preuve et diagrammes de Venn : SVG dans la version web.
+#let prooftree(..args) = html-frame(curryst-prooftree(..args))
+#let cetz-canvas(..args) = html-frame(cetz.canvas(..args))
 
 #let indent(body) = pad(left: 1.5em, body)
 #set heading(numbering: "1.")
@@ -926,7 +930,7 @@ $
   {1, 3, 5, 7, 9, ...} subset NN
 $
 #figure(caption: $A subset B$)[
-  #fletcher.diagram({
+  #diagram({
     node((0, 0), "", radius: 30pt, stroke: 1pt, fill: red)
     node((0.2, 0), $A$, stroke: 1pt, shape: circle, fill: green, radius: 15pt)
     node((-0.3, 0), $B$)
@@ -953,7 +957,7 @@ $
   A inter B = {x|x in A and x in B}
 $
 #figure(caption: $A inter B$)[
-  #cetz.canvas({
+  #cetz-canvas({
     import cetz.draw: *
 
     venn2(name: "venn", ab-fill: red)
@@ -966,7 +970,7 @@ $
   A union B = {x|x in A or x in B}
 $
 #figure(caption: $A union B$)[
-  #cetz.canvas({
+  #cetz-canvas({
     import cetz.draw: *
 
     venn2(name: "venn", a-fill: red, b-fill: red, ab-fill: red)
@@ -979,7 +983,7 @@ $
   A \\ B = {x|x in A and x in.not B}
 $
 #figure(caption: $A \\ B$)[
-  #cetz.canvas({
+  #cetz-canvas({
     import cetz.draw: *
 
     venn2(name: "venn", a-fill: red)
@@ -992,7 +996,7 @@ $
   A Delta B = A union B \\ A inter B
 $
 #figure(caption: $A Delta B$)[
-  #cetz.canvas({
+  #cetz-canvas({
     import cetz.draw: *
 
     venn2(name: "venn", a-fill: red, b-fill: red)
@@ -1005,7 +1009,7 @@ $
   overline(A)= complement_E A = E \\ A
 $
 #figure(caption: $complement_E A$)[
-  #fletcher.diagram({
+  #diagram({
     node((0, 0), "", radius: 30pt, stroke: 1pt, fill: red)
     node((0.2, 0), $A$, stroke: 1pt, shape: circle, fill: white, radius: 15pt)
     node((-0.3, 0), $E$)
