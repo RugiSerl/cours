@@ -1,5 +1,4 @@
 #import "../../../common/template.typ": *
-#import "arbres.typ": *
 #show: template.with(
   auteur: [Raphaël Glet],
   cours: [Programmation logique et Intelligence Artificielle],
@@ -9,9 +8,6 @@
 #show link: text.with(fill: blue)
 #set heading(numbering: "1.")
 
-== Informations générales
-
-clé moodle : `PSC26`
 
 == Introduction
 
@@ -212,7 +208,12 @@ Un terme peut être représent par un *arbre* (étant donné qu'il est défini p
 
 #exemple[
   #align(center)[
-    #arbre1
+    #barebone_tree[
+      - avion
+        - brest
+        - orly
+        - af325
+    ]
   ]
 ]
 
@@ -246,7 +247,14 @@ Une clause de Horn est semi-décidable, ce qui est donc pratique pour calculer n
 === Le moteur d'inférence Prolog (fonctionnement)
 Le moteur d'inférence Prolog procède par effacement des buts par *substitution*. Il va donc construire un *arbre de recherche*. L'algorithme est le suivant sur #link(<universchats>)[l'univers des chats]:
 #align(center)[
-  #arbre2
+  #barebone_tree[
+    - ```prolog miaule(felix)```
+      - ```prolog chat(felix)```
+        - #strike("axiome " + ```prolog chat(felix)```)
+        - ```prolog pere(X, felix), chat(X)```
+          - #underline(```prolog pere(tim,felix)```)
+          - #underline(```prolog chat(tim)```)
+  ]
 ]
 
 #def("substitution")[Une *substitution* est un ensemble fini de couples $(X_i, t_i)$ tel que :
@@ -314,7 +322,21 @@ L'algorithme de Robinson calcule l'unificateur minimal de deux termes s'ils sont
 
   On a donc :
   #align(center)[
-    #arbre3
+    #barebone_tree(text-size: 6pt)[
+      - ```prolog grandpere(X,martin)```
+        - ```prolog pere(X,Y), parent(Y,martin)```
+          - ```prolog parent(paul,martin)```
+            - ```prolog pere(paul,martin)```
+              - #underline([Succès X=jean])
+            - ```prolog mere(paul,martin)``` \ échec
+          - ```prolog parent(martin,martin)```
+            - ```prolog pere(martin,martin)``` \ echec
+            - ```prolog mere(martin,martin)``` \ echec
+          - ```prolog parent(marie,martin)```
+            - ```prolog pere(marie,martin)``` \ echec
+            - ```prolog mere(marie,martin)```
+              - #underline([succès X=luc])
+    ]
   ]
   On a alors les deux réponses : X=jean et X=luc.
 ]
@@ -345,7 +367,23 @@ ancetre(X,Y) :- parent(X,Z), ancetre(Z,Y).
 
 On souhaite connaître ```prolog ancetre(jean,louis)```
 #align(center)[
-  #arbre4
+  #barebone_tree(min-gap: 2)[
+    - ```prolog ancetre(jean,louis)```
+      - ```prolog parent(jean,louis)```
+        - $emptyset$
+      - ```prolog parent(jean,X), ancetre(X,louis)```
+        + ```prolog X=Louis```
+        - ```prolog ancetre(louis,louis)```
+          - ```prolog parent(louis,louis)```
+            - échec
+          - ```prolog parent(louis,Y),ancetre(Y,louis)```
+            + ```prolog Y=anne```
+            - ```prolog ancetre(anne,louis)```
+              - ```prolog parent(anne,louis)```
+                - échec
+              - ```prolog parent(anne,Z), ancetre(Z,anne```
+                - échec
+  ]
 ]
 
 On décide maintenant de modifier le code pour définir `ancetre` en mettant `ancetre` en premier :
@@ -361,7 +399,19 @@ ancetre(X,Y) :- parent(X,Y).
 ancetre(X,Y) :- ancetre(Z,Y), parent(X,Z).
 ```
 #align(center)[
-  #arbre5
+  #barebone_tree[
+    - ```prolog ancetre(jean,louis)```
+      - ```prolog parent(jean,louis)```
+        - $emptyset$
+      - ```prolog ancetre(X,louis), parent(jean,X)```
+        - ```prolog parent(X,louis), parent(jean,X)```
+          + ```prolog X=jean```
+          - ```prolog parent(jean,jean)```
+            - échec
+        - ```prolog ancetre(X,louis), parent(Y,X), parent(jean,Y)```
+          + ...
+          - #underline([Boucle infinie !])
+  ]
 ]
 
 #rk[
@@ -381,7 +431,15 @@ ancetre(X,Y) :- ancetre(Z,Y), parent(X,Z).
 ancetre(X,Y) :- parent(X,Y).
 ```
 
-#arbre6
+#barebone_tree[
+  - ```prolog ancetre(jean,louis)```
+    - ```prolog ancetre(X,louis), parent(jean,X)```
+      - ```prolog ancetre(Y,louis), parent(X,Y), parent(jean,X)```
+        + ...
+        - #underline([Boucle infinie])
+        - ```prolog parent(X,louis), parent(jean,X)``` (en attente ...)
+      - ```prolog parent(jean,louis)``` (en attente ...)
+]
 
 #rk[
   On a de nouveau une boucle infinie, *ET* en plus on ne renvoie aucune solution.
@@ -439,20 +497,48 @@ Le prédicat ```prolog member``` est un autre *prédicat prédéfini* (comme le 
 
 Voici une illustration du fonctionnement de la fonction ```prolog member``` :
 #align(center)[
-  #arbre7
+  #barebone_tree[
+    - ```prolog member(X,[1,2,3]).```
+      - Succès X=1
+      - ```prolog member(X,[2,3])```
+        - Succès X=2
+        - ```prolog member(X,[3])```
+          - Succès X=3
+          - ```prolog member(X,[])```
+            - échec
+  ]
 ]
 
 #rk[
   Si on utilise `member(X,[1,3,1])`, on va avoir deux succès avec X=1
 
   #align(center)[
-    #arbre8
+    #barebone_tree[
+      - ```prolog member(X,[1,2,1]).```
+        - Succès X=1
+        - ```prolog member(X,[2,1])```
+          - Succès X=2
+          - ```prolog member(X,[1])```
+            - Succès X=1
+            - ```prolog member(X,[])```
+              - échec
+    ]
   ]
 ]
 
 Pour revenir sur #link(<exlistes>)[notre exemple sur les listes], cherchons à résoudre ```prolog parent(marie,E).``` :
 #align(center)[
-  #arbre9
+  #barebone_tree[
+    - ```prolog parent(marie,E)```
+      - ```prolog enfant(marie,L), member(E,L)```
+        + ```prolog L=[tom,anne]```
+        - ```prolog member(E,[tom,anne])```
+          - Succès ```prolog E=tom```
+          - ```prolog member(E,[anne])```
+            - Succès ```prolog E=anne```
+            - ```prolog member(E,[])```
+              - échec
+  ]
 ]
 
 === Les entrées/sorties en Prolog
@@ -554,13 +640,49 @@ La coupure est un *prédicat prédéfini*, qui permet de s'arrêter si on a trou
   #set par(justify: false)
   Pour ```prolog tt1(X1,X2,X3) :- pp(X1), pp(X2), pp(X3), !.``` :
   #align(center)[
-    #arbre10
+    #barebone_tree(text-size: 12pt, min-gap: 1)[
+      - ```prolog tt1(X,Y,Z).```
+        - ```prolog pp(X), pp(Y), pp(Z), !.```
+          + X=1
+          - ```prolog pp(Y), pp(Z), !.```
+            + Y=1
+            - ```prolog pp(Z), !.```
+              + Z=1
+              - ```prolog !.```
+                - succès ```prolog (1, 1, 1)```
+              + \/
+              -
+            + \/
+            -
+          + \/
+          -
+        + \/
+        -
+    ]
   ]
 
   Et pour ```prolog tt2(X1,X2,X3) :- pp(X1), pp(X2), !, pp(X3).``` :
 
   #align(center)[
-    #arbre11
+    #barebone_tree(text-size: 12pt, min-gap: 1)[
+      - ```prolog tt2(X,Y,Z).```
+        - ```prolog pp(X), pp(Y), !, pp(Z).```
+          + X=1
+          - ```prolog pp(Y), !, pp(Z).```
+            + Y=1
+            - ```prolog !, pp(Z).```
+              - ```prolog pp(Z).```
+                + Z=1
+                - succès ```prolog (1, 1, 1)```
+                + Z=2
+                - succès ```prolog (1, 1, 2)```
+            + \/
+            -
+          + \/
+          -
+        + \/
+        -
+    ]
   ]
 ]
 
