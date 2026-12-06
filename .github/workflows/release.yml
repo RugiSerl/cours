@@ -29,6 +29,7 @@ jobs:
         run: |
           curl -fsSL -o jetbrains-mono.zip \
             https://github.com/JetBrains/JetBrainsMono/releases/download/v2.304/JetBrainsMono-2.304.zip
+          mkdir -p "$HOME/.local/share/fonts"
           unzip -q -j jetbrains-mono.zip 'fonts/ttf/*.ttf' -d "$HOME/.local/share/fonts"
           fc-cache -f "$HOME/.local/share/fonts"
           if ! fc-list | grep -q "JetBrains Mono"; then
