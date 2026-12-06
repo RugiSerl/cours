@@ -350,7 +350,31 @@ a {
   border-radius: 8px;
   color: #24292f;
   line-height: 1.5;
+  position: relative;
 }
+
+  .course-content pre .copy-btn {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    cursor: pointer;
+    padding: 0.4rem;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+    opacity: 0;
+    transition: opacity 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .course-content pre:hover .copy-btn {
+    opacity: 1;
+  }
 
 /* En thème sombre, on inverse le bloc pour garder les couleurs lisibles. */
 [data-theme="dark"] .course-content pre {
