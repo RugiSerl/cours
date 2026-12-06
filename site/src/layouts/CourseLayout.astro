@@ -27,6 +27,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <h1>{course.title}</h1>
       <p class="course-meta">{course.levelDir} — {course.semesterDir.toUpperCase()} — {course.year}</p>
       <article class="course-content" set:html={course.html} />
+        <div class="download-button">
+          <a href={`https://github.com/RugiSerl/cours/releases/download/latest/${course.slug}/${course.slug.split('/').pop()}.pdf`} class="btn" download>📄 Télécharger le PDF</a>
+        </div>
     </main>
   </div>
 </BaseLayout>

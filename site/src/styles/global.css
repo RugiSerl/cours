@@ -472,4 +472,28 @@ a {
   html {
     scroll-behavior: auto;
   }
+
+/* Download button styles */
+.download-button {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.download-button .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.6rem 1rem;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+.download-button .btn:hover {
+  background: var(--accent);
+  opacity: 0.9;
+}
+
 }

@@ -55,3 +55,7 @@ jobs:
           gh release create latest cours.zip \
             --title "Cours (dernière version)" \
             --notes "Compilé depuis le commit ${{ github.sha }}."
+
+      - name: Upload PDFs
+        run: |
+          find . -name '*.pdf' -print0 | xargs -0 -I{} gh release upload latest {} --clobber
