@@ -341,49 +341,67 @@ a {
   border-radius: 4px;
 }
 
-/* Les couleurs de syntaxe de Typst sont prévues pour un fond clair. */
 .course-content pre {
-  padding: 1rem 1.1rem;
+  --block-bg: #f6f8fa;
+  --block-fg: #1f2328;
+  --copy-fg: #59636e;
+  --copy-hover-bg: #eaeef2;
+  padding: 1rem 3rem 1rem 1rem;
   overflow-x: auto;
-  background: #f6f8fa;
-  border: 1px solid #e1e4e8;
-  border-radius: 8px;
-  color: #24292f;
-  line-height: 1.5;
+  background: var(--block-bg);
+  color: var(--block-fg);
+  font-size: 0.875rem;
+  line-height: 1.45;
   position: relative;
 }
 
-  .course-content pre .copy-btn {
-    position: absolute;
-    top: 0.5rem;
-    right: 0.5rem;
-    width: 2.5rem;
-    height: 2.5rem;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    color: var(--accent);
-    cursor: pointer;
-    padding: 0.4rem;
-    border-radius: 0.5rem;
-    font-size: 0.75rem;
-    opacity: 0;
-    transition: opacity 0.2s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .course-content pre:hover .copy-btn {
-    opacity: 1;
-  }
-
-/* En thème sombre, on inverse le bloc pour garder les couleurs lisibles. */
 [data-theme="dark"] .course-content pre {
-  border-color: var(--border);
-  filter: invert(1) hue-rotate(180deg);
+  --block-bg: #151b23;
+  --block-fg: #e6edf3;
+  --copy-fg: #9198a1;
+  --copy-hover-bg: #2a313c;
 }
 
-[data-theme="dark"] .course-content pre * {
-  filter: none;
+.course-content pre .copy-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 1;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: var(--block-bg);
+  color: var(--copy-fg);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.course-content pre .copy-btn:hover,
+.course-content pre .copy-btn:focus-visible {
+  background: var(--copy-hover-bg);
+  outline-color: currentColor;
+}
+
+.course-content pre .copy-status:not(:empty) {
+  position: absolute;
+  top: 0.5rem;
+  right: 2.75rem;
+  z-index: 1;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--block-bg);
+  color: var(--block-fg);
+  font: 0.875rem system-ui, sans-serif;
+}
+
+/* Adapter uniquement la coloration Typst, sans filtrer le fond ni les commandes. */
+[data-theme="dark"] .course-content pre code:has(span[style]) {
+  color: #1f2328;
+  filter: invert(1) hue-rotate(180deg);
 }
 
 .course-content pre code {

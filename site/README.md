@@ -5,8 +5,14 @@ Typst de `L2/` et `L3/`.
 
 ## Commandes
 
+Depuis la racine du dépôt, placez-vous dans `site/` et installez les
+dépendances avec `npm ci` avant de lancer le serveur ou la compilation.
+Astro est installé localement par cette commande : si `astro` est introuvable,
+relancez `npm ci` depuis `site/`.
+
 ```sh
-npm install        # une seule fois
+cd site
+npm ci             # installe les versions du fichier package-lock.json
 npm run dev        # serveur local sur http://localhost:4321/cours/
 npm run build      # génère le site dans dist/
 npm run preview    # prévisualise dist/
