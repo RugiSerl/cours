@@ -212,6 +212,11 @@
   show-outline: true,
   content,
 ) = {
+  set raw(
+    syntaxes: "syntax/SWI-Prolog.sublime-syntax",
+    theme: "colors/GitHub.tmTheme",
+  )
+
   if is-html {
     set text(size: text-size, lang: "fr")
     set par(justify: true)
@@ -234,10 +239,6 @@
       color: rgb("#2892b3"),
       icon: box(image("icons/prolog-icon.svg", height: 150%, fit: "contain")) + h(0.3em),
     ))
-    set raw(
-      syntaxes: "syntax/SWI-Prolog.sublime-syntax",
-      theme: "colors/GitHub.tmTheme",
-    )
     codly(
       languages: languages,
       breakable: false,

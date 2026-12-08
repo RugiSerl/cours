@@ -398,11 +398,24 @@ a {
   font: 0.875rem system-ui, sans-serif;
 }
 
-/* Adapter uniquement la coloration Typst, sans filtrer le fond ni les commandes. */
-[data-theme="dark"] .course-content pre code:has(span[style]) {
-  color: #1f2328;
-  filter: invert(1) hue-rotate(180deg);
+/* Typst émet les couleurs de GitHub Light Default en ligne.
+   Appliquer leurs homologues Dark Default (même version que GitHub.tmTheme). */
+[data-theme="dark"] .course-content code span[style*="color: #"] {
+  color: var(--token-dark, #e6edf3) !important;
 }
+
+.course-content code span[style*="color: #6e7781"],
+.course-content code span[style*="color: #57606a"] { --token-dark: #8b949e; }
+.course-content code span[style*="color: #cf222e"] { --token-dark: #ff7b72; }
+.course-content code span[style*="color: #0550ae"] { --token-dark: #79c0ff; }
+.course-content code span[style*="color: #953800"] { --token-dark: #ffa657; }
+.course-content code span[style*="color: #1f2328"] { --token-dark: #e6edf3; }
+.course-content code span[style*="color: #8250df"] { --token-dark: #d2a8ff; }
+.course-content code span[style*="color: #116329"] { --token-dark: #7ee787; }
+.course-content code span[style*="color: #0a3069"] { --token-dark: #a5d6ff; }
+.course-content code span[style*="color: #82071e"] { --token-dark: #ffa198; }
+.course-content code span[style*="color: #f6f8fa"] { --token-dark: #f0f6fc; }
+.course-content code span[style*="color: #eaeef2"] { --token-dark: #161b22; }
 
 .course-content pre code {
   padding: 0;
