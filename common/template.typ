@@ -106,6 +106,16 @@
   class: "callout " + kind,
 )
 
+#let html-code-block(it) = {
+  let language = codly-languages.at(it.lang, default: (name: it.lang, icon: box([</>])))
+  let badge = html.div(
+    html.span(language.name)
+      + html.span(language.icon.body, class: "code-language-icon", aria-hidden: true),
+    class: "code-language",
+  )
+  html.div(badge + it, class: "code-block")
+}
+
 #let colorBox(title, icon, color, content) = if is-html {
   html-callout("custom", title, content)
 } else {
@@ -296,6 +306,9 @@
 
     show grid: it => context if target() == "html" { html-grid(it) } else { it }
     show rect: html-frame
+    show raw.where(block: true): it => context {
+      if target() == "html" and it.lang not in (none, "") { html-code-block(it) } else { it }
+    }
 
     if show-outline {
       outline()

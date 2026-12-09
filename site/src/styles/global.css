@@ -356,6 +356,42 @@ a {
   border-radius: 4px;
 }
 
+.code-block {
+  margin: 1rem 0;
+}
+
+.code-block > pre {
+  margin: 0.35rem 0 0;
+}
+
+.code-language {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline-start: auto;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  font-size: 0.8rem;
+  line-height: 1.35;
+  user-select: none;
+}
+
+.code-language-icon {
+  flex: none;
+  font-family: var(--font-mono);
+}
+
+.course-content .code-language-icon img {
+  width: 1.15em;
+  /* Remplace la hauteur en ligne émise pour l’icône dans Typst. */
+  height: auto !important;
+  margin: 0;
+}
+
 .course-content pre {
   --block-bg: #f6f8fa;
   --block-fg: #1f2328;
