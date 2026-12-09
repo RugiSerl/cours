@@ -301,6 +301,21 @@ a {
   margin: 1rem auto;
 }
 
+.typst-grid {
+  display: grid;
+  grid-template-columns: var(--typst-grid-columns);
+}
+
+.typst-grid > div {
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  .typst-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .course-content figure {
   margin: 1.5rem auto;
   text-align: center;

@@ -1038,45 +1038,48 @@ On peut modéliser un problème avec changement d'état de la manière suivante 
 - *Coût d'une solution* : somme du coût des arcs de son chemin.
 
 === Exemple : le jeu du taquin
-#grid(
-  columns: (70%, 30%),
-  [
-    - $"État" = {"matrice" 3 times 3, "position de la case vide" (x,y)}$
-    - État initial : quelconque #pin(1)
-    - État terminal : grille ordonnée autour de la case vide #pin(2)
-    - Opérateurs (4) :
-      - Haut :
-        - Pré-condition : $x!=1$
-        - Effet : $M(x,y) <- M(x-1,y)$ ; $x <- x-1$
-      - Bas :
-        - Pré-condition : $x!=3$
-        - Effet : $M(x,y) <- M(x+1,y)$ ; $x <- x+1$
-      - Droite :
-        - Pré-condition : $y!=3$
-        - Effet : $M(x,y) <- M(x,y+1)$ ; $y <- y+1$
-      - Gauche :
-        - Pré-condition : $y!=1$
-        - Effet : $M(x,y) <- M(x,y-1)$ ; $y <- y-1$
-  ],
-  [
-    #align(center)[
-      #table(
-        columns: 3,
-        "2", "8", "3",
-        pin(3) + "1", "6", "4",
-        "7", " ", "5",
-      )
-      #table(
-        columns: 3,
-        "1", "2", "3",
-        pin(4) + "8", " ", "4",
-        "7", "6", "5",
-      )
-    ]
-  ],
-)
-#pinit-arrow(1, 3, end-dx: -10pt)
-#pinit-arrow(2, 4, end-dx: -10pt)
+// Les flèches et leurs points d'ancrage doivent partager le même cadre.
+#html-frame(width: 480pt)[
+  #grid(
+    columns: (70%, 30%),
+    [
+      - $"État" = {"matrice" 3 times 3, "position de la case vide" (x,y)}$
+      - État initial : quelconque #pin(1)
+      - État terminal : grille ordonnée autour de la case vide #pin(2)
+      - Opérateurs (4) :
+        - Haut :
+          - Pré-condition : $x!=1$
+          - Effet : $M(x,y) <- M(x-1,y)$ ; $x <- x-1$
+        - Bas :
+          - Pré-condition : $x!=3$
+          - Effet : $M(x,y) <- M(x+1,y)$ ; $x <- x+1$
+        - Droite :
+          - Pré-condition : $y!=3$
+          - Effet : $M(x,y) <- M(x,y+1)$ ; $y <- y+1$
+        - Gauche :
+          - Pré-condition : $y!=1$
+          - Effet : $M(x,y) <- M(x,y-1)$ ; $y <- y-1$
+    ],
+    [
+      #align(center)[
+        #table(
+          columns: 3,
+          "2", "8", "3",
+          pin(3) + "1", "6", "4",
+          "7", " ", "5",
+        )
+        #table(
+          columns: 3,
+          "1", "2", "3",
+          pin(4) + "8", " ", "4",
+          "7", "6", "5",
+        )
+      ]
+    ],
+  )
+  #pinit-arrow(1, 3, end-dx: -10pt)
+  #pinit-arrow(2, 4, end-dx: -10pt)
+]
 
 === Exploration du graphe d’état
 

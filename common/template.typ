@@ -14,8 +14,80 @@
 // En PDF, ce drapeau vaut "0" et le template se comporte comme avant.
 #let is-html = sys.inputs.at("html", default: "0") == "1"
 
-// Conserve un bloc de mise en page (grille, schéma…) en SVG dans l'export HTML.
-#let html-frame(content) = if is-html { html.frame(content) } else { content }
+// Conserve les dessins Typst en SVG dans l'export HTML.
+#let html-frame(content, width: auto) = if is-html {
+  html.frame(if width == auto { content } else { block(width: width, content) })
+} else {
+  content
+}
+
+#let css-length(value) = {
+  let (ratio, length) = if type(value) == relative {
+    (value.ratio, value.length)
+  } else {
+    (0%, value)
+  }
+  let terms = ()
+  if ratio != 0% { terms.push(str(ratio / 1%) + "%") }
+  if length.abs != 0pt { terms.push(str(length.abs.pt()) + "pt") }
+  if length.em != 0 { terms.push(str(length.em) + "em") }
+  if terms == () { return "0" }
+  // Typst affiche le signe moins Unicode, alors que CSS attend un tiret ASCII.
+  let sum = terms.join(" + ").replace("−", "-").replace(" + -", " - ")
+  if terms.len() > 1 { "calc(" + sum + ")" } else { sum }
+}
+
+#let html-grid(it) = {
+  let children = it.children
+  let columns = it.columns
+  let column-gutter = it.column-gutter
+  let row-gutter = it.row-gutter
+  let inset = it.inset
+  let cell-align = it.align
+
+  // Les grilles avec tracés ou placement explicite restent des dessins Typst.
+  if (
+    it.stroke not in (none, (:)) or it.fill != none
+    or it.rows != () or column-gutter.len() > 1 or row-gutter.len() > 1
+    or type(inset) not in (length, relative, dictionary) or (cell-align != auto and type(cell-align) != alignment)
+    or children.any(cell => cell.func() != grid.cell or cell.fields().keys() != ("body",))
+  ) {
+    return html-frame(it, width: 480pt)
+  }
+
+  if columns == () { columns = (auto,) }
+  let gap = column-gutter.first(default: 0% + 0pt)
+  let total-gap = gap * (columns.len() - 1)
+  let tracks = columns.map(track => {
+    if track == auto { "minmax(0, auto)" }
+    else if type(track) == fraction { "minmax(0, " + str(track / 1fr) + "fr)" }
+    else {
+      // Typst calcule les pourcentages sur la largeur hors gouttières.
+      css-length(track - total-gap * (track.ratio / 100%))
+    }
+  })
+  let style = (
+    "--typst-grid-columns: " + tracks.join(" "),
+    "column-gap: " + css-length(gap),
+    "row-gap: " + css-length(row-gutter.first(default: 0pt)),
+  )
+  let vertical = if cell-align == auto { none } else { cell-align.y }
+  if vertical != none {
+    style.push("align-items: " + (top: "start", horizon: "center", bottom: "end").at(str(vertical)))
+  }
+  let horizontal = if cell-align == auto { none } else { cell-align.x }
+  if horizontal != none {
+    style.push("text-align: " + str(horizontal))
+  }
+  let padding = ("top", "right", "bottom", "left").map(side => {
+    css-length(if type(inset) == dictionary { inset.at(side, default: 0pt) } else { inset })
+  }).join(" ")
+  html.div(
+    children.map(cell => html.div(cell.body, style: "padding: " + padding)).join(),
+    class: "typst-grid",
+    style: style.join("; "),
+  )
+}
 
 #let inline-icon(name) = bsicon(
   name,
@@ -222,9 +294,7 @@
     set par(justify: true)
     set table(stroke: 0.5pt)
 
-    // Grilles et rectangles sont des mises en page propres au PDF :
-    // on les fige en SVG pour ne pas perdre leur contenu.
-    show grid: html-frame
+    show grid: it => context if target() == "html" { html-grid(it) } else { it }
     show rect: html-frame
 
     if show-outline {
@@ -343,4 +413,3 @@
 // Les documents utilisent `diagram` ; on l'enveloppe pour que le schéma
 // soit rendu en SVG dans la version web.
 #let diagram = (..args) => html-frame(fletcher.diagram(..args))
-
